@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoSQL Exam Prep - Tout en Un 🎯</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --mongo-color: #00ed64;
+            --redis-color: #dc382d;
+            --cassandra-color: #1eb5eb;
+            --text-primary: #f0f0f5;
+            --text-secondary: #8888a0;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --code-bg: #08080c;
+            --border: #2a2a3a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(ellipse at 20% 0%, rgba(0, 237, 100, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 0%, rgba(220, 56, 45, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(30, 181, 235, 0.06) 0%, transparent 50%);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+
+        header { text-align: center; padding: 2rem 0; }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--mongo-color), var(--redis-color), var(--cassandra-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .subtitle { color: var(--text-secondary); font-size: 1.1rem; margin-top: 0.5rem; }
+
+        /* Tech Selector */
+        .tech-selector {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .tech-btn {
+            padding: 1rem 2rem;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tech-btn:hover { transform: translateY(-3px); }
+        .tech-btn.mongo.active { border-color: var(--mongo-color); background: rgba(0, 237, 100, 0.1); color: var(--mongo-color); }
+        .tech-btn.redis.active { border-color: var(--redis-color); background: rgba(220, 56, 45, 0.1); color: var(--redis-color); }
+        .tech-btn.cassandra.active { border-color: var(--cassandra-color); background: rgba(30, 181, 235, 0.1); color: var(--cassandra-color); }
+
+        .tech-icon { font-size: 1.5rem; }
+
+        /* Stats */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: var(--bg-card);
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-value { font-size: 1.5rem; font-weight: 700; color: var(--mongo-color); }
+        .stat-label { color: var(--text-secondary); font-size: 0.8rem; text-transform: uppercase; }
+
+        .progress-container {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            height: 6px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--mongo-color), var(--redis-color), var(--cassandra-color));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--bg-secondary);
+            padding: 0.4rem;
+            border-radius: 12px;
+            justify-content: center;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover { color: var(--text-primary); background: var(--bg-card); }
+        .tab.active { background: var(--mongo-color); color: var(--bg-primary); font-weight: 600; }
+
+        .section { display: none; animation: fadeIn 0.4s ease; }
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover { border-color: var(--mongo-color); box-shadow: 0 0 25px rgba(0, 237, 100, 0.1); }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .question-number {
+            background: var(--mongo-color);
+            color: var(--bg-primary);
+            padding: 0.25rem 0.7rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tech-badge {
+            padding: 0.25rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .tech-badge.mongo { background: rgba(0, 237, 100, 0.2); color: var(--mongo-color); }
+        .tech-badge.redis { background: rgba(220, 56, 45, 0.2); color: var(--redis-color); }
+        .tech-badge.cassandra { background: rgba(30, 181, 235, 0.2); color: var(--cassandra-color); }
+
+        .question-text { font-size: 1.05rem; line-height: 1.6; margin-bottom: 1rem; }
+
+        .options { display: flex; flex-direction: column; gap: 0.6rem; }
+
+        .option {
+            padding: 0.9rem 1rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+        .option:hover { border-color: var(--mongo-color); background: rgba(0, 237, 100, 0.05); }
+        .option.correct { border-color: var(--success); background: rgba(34, 197, 94, 0.15); }
+        .option.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.15); }
+
+        .option-letter {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .option.correct .option-letter { background: var(--success); color: white; }
+        .option.wrong .option-letter { background: var(--danger); color: white; }
+
+        .explanation {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--code-bg);
+            border-radius: 10px;
+            border-left: 3px solid var(--mongo-color);
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .explanation.show { display: block; animation: fadeIn 0.3s ease; }
+        .explanation-title { color: var(--mongo-color); font-weight: 600; margin-bottom: 0.4rem; }
+
+        /* Command Section */
+        .command-task {
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+            border-left: 3px solid var(--mongo-color);
+        }
+
+        .code-input {
+            width: 100%;
+            background: var(--code-bg);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 0.9rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            resize: vertical;
+            min-height: 70px;
+            margin: 0.75rem 0;
+        }
+
+        .code-input:focus { outline: none; border-color: var(--mongo-color); }
+
+        .btn-group { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary { background: var(--mongo-color); color: var(--bg-primary); }
+        .btn-primary:hover { transform: translateY(-2px); }
+        .btn-secondary { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border); }
+        .btn-secondary:hover { border-color: var(--mongo-color); }
+
+        .solution-box {
+            margin-top: 0.75rem;
+            padding: 0.9rem;
+            background: var(--code-bg);
+            border-radius: 10px;
+            display: none;
+        }
+
+        .solution-box.show { display: block; animation: fadeIn 0.3s ease; }
+
+        .solution-box pre {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--mongo-color);
+            white-space: pre-wrap;
+        }
+
+        .result-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        .result-badge.success { background: rgba(34, 197, 94, 0.15); color: var(--success); }
+        .result-badge.error { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
+        /* Cheatsheet */
+        .cheatsheet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .cheat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .cheat-card:hover { border-color: var(--mongo-color); transform: translateY(-3px); }
+
+        .cheat-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--mongo-color);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cheat-code {
+            background: var(--code-bg);
+            padding: 0.9rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            overflow-x: auto;
+        }
+
+        .cheat-desc { color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.6rem; }
+
+        .highlight { color: var(--mongo-color); font-weight: 600; }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--code-bg);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+
+        /* Filter buttons */
+        .filter-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--mongo-color);
+            color: var(--bg-primary);
+            border-color: var(--mongo-color);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .tech-btn { padding: 0.75rem 1.25rem; font-size: 0.9rem; }
+            .tab { padding: 0.6rem 1rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 NoSQL Exam Prep</h1>
+            <p class="subtitle">MongoDB • Redis • Cassandra - Tout en un!</p>
+        </header>
+
+        <div class="tech-selector">
+            <button class="tech-btn mongo active" onclick="setTech('all')">
+                <span class="tech-icon">📚</span> Tout
+            </button>
+            <button class="tech-btn mongo" onclick="setTech('mongo')">
+                <span class="tech-icon">🍃</span> MongoDB
+            </button>
+            <button class="tech-btn redis" onclick="setTech('redis')">
+                <span class="tech-icon">🔴</span> Redis
+            </button>
+            <button class="tech-btn cassandra" onclick="setTech('cassandra')">
+                <span class="tech-icon">🔷</span> Cassandra
+            </button>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-value" id="score">0</div>
+                <div class="stat-label">Score</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="answered">0</div>
+                <div class="stat-label">Répondu</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="total">0</div>
+                <div class="stat-label">Total</div>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('theory')">📚 Questions Cours</button>
+            <button class="tab" onclick="showSection('commands')">💻 Commandes</button>
+            <button class="tab" onclick="showSection('cheatsheet')">📋 Aide-Mémoire</button>
+        </div>
+
+        <div id="theory" class="section active">
+            <div id="theoryQuestions"></div>
+        </div>
+
+        <div id="commands" class="section">
+            <div id="commandExercises"></div>
+        </div>
+
+        <div id="cheatsheet" class="section">
+            <div class="cheatsheet-grid" id="cheatsheetGrid"></div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DONNÉES ====================
+        
+        // Questions de cours basées sur les PDFs
+        const theoryQuestions = [
+            // ========== MONGODB ==========
+            {
+                question: "Qu'est-ce qu'un document dans MongoDB?",
+                options: ["Une table relationnelle", "Une entité structurée composée de champs et valeurs (format JSON/BSON)", "Un fichier texte", "Une clé primaire"],
+                correct: 1,
+                explanation: "Un document est une entité structurée avec des champs et valeurs associées. Format BSON (Binary JSON), structure hiérarchique.",
+                tech: "mongo"
+            },
+            {
+                question: "Que signifie 'schemaless' dans MongoDB?",
+                options: ["Pas de base de données", "Pas de collections", "Pas besoin de définir les champs au préalable", "Pas de documents"],
+                correct: 2,
+                explanation: "Schemaless = il n'est pas nécessaire de définir au préalable les champs. Les documents peuvent être hétérogènes.",
+                tech: "mongo"
+            },
+            {
+                question: "Qu'est-ce qu'une collection dans MongoDB?",
+                options: ["Un document", "Un regroupement de documents (similaire aux tables)", "Une clé", "Un index"],
+                correct: 1,
+                explanation: "Une collection est un regroupement de documents, semblable aux tables dans les SGBDR.",
+                tech: "mongo"
+            },
+            {
+                question: "Quels sont les 4 types de données prédéfinis en JSON?",
+                options: ["int, float, char, bool", "string, number, boolean, null", "text, integer, bit, void", "str, num, bool, none"],
+                correct: 1,
+                explanation: "JSON définit 4 types: string, number, boolean (true/false) et null.",
+                tech: "mongo"
+            },
+            {
+                question: "Quel opérateur vérifie si un champ existe dans MongoDB?",
+                options: ["$has", "$contains", "$exists", "$find"],
+                correct: 2,
+                explanation: "$exists: true retourne les documents ayant le champ, $exists: false ceux sans le champ.",
+                tech: "mongo"
+            },
+            {
+                question: "Quelle est la syntaxe du OU logique dans MongoDB?",
+                options: ["{ key1 || key2 }", "{ $or: [{cond1}, {cond2}] }", "{ OR: [cond1, cond2] }", "{ key1 OR key2 }"],
+                correct: 1,
+                explanation: "$or s'utilise avec un tableau: db.col.find({$or: [{cond1}, {cond2}]})",
+                tech: "mongo"
+            },
+            {
+                question: "Quel opérateur ajoute un élément à un tableau sans écraser?",
+                options: ["$add", "$append", "$push", "$insert"],
+                correct: 2,
+                explanation: "$push ajoute des éléments à un tableau sans écraser. Syntaxe: {$push: {champ: valeur}}",
+                tech: "mongo"
+            },
+            {
+                question: "Différence entre updateOne() et updateMany()?",
+                options: ["Aucune", "updateOne = 1 doc, updateMany = tous les docs correspondants", "updateMany est plus lent", "updateOne utilise $set"],
+                correct: 1,
+                explanation: "updateOne() modifie UN SEUL document (le premier trouvé), updateMany() modifie TOUS les documents correspondants.",
+                tech: "mongo"
+            },
+            {
+                question: "Quel opérateur pour les expressions régulières?",
+                options: ["$search", "$regex", "$pattern", "$match"],
+                correct: 1,
+                explanation: "$regex permet les recherches par motifs. Ex: db.col.find({nom: /^i/}) = noms commençant par 'i'.",
+                tech: "mongo"
+            },
+            {
+                question: "Que fait l'opérateur $unset?",
+                options: ["Met à null", "Supprime complètement le champ", "Réinitialise", "Annule"],
+                correct: 1,
+                explanation: "$unset supprime complètement un champ. Ex: {$unset: {champ: 1}}",
+                tech: "mongo"
+            },
+            {
+                question: "Quel opérateur incrémente une valeur numérique?",
+                options: ["$add", "$increase", "$inc", "$plus"],
+                correct: 2,
+                explanation: "$inc incrémente (ou décrémente avec valeur négative). Opération atomique.",
+                tech: "mongo"
+            },
+            {
+                question: "Comment supprimer TOUS les documents sans supprimer la collection?",
+                options: ["db.col.delete()", "db.col.remove({})", "db.col.clear()", "db.col.drop()"],
+                correct: 1,
+                explanation: "db.col.remove({}) avec filtre vide supprime tous les documents. drop() supprime la collection entière.",
+                tech: "mongo"
+            },
+            {
+                question: "Quel opérateur renomme un champ?",
+                options: ["$rename", "$change", "$move", "$alias"],
+                correct: 0,
+                explanation: "$rename renomme un champ. Ex: {$rename: {'ancien': 'nouveau'}}",
+                tech: "mongo"
+            },
+            {
+                question: "Que retourne .pretty() dans MongoDB?",
+                options: ["Comptage", "Résultats formatés lisibles", "Seulement les clés", "Erreur"],
+                correct: 1,
+                explanation: ".pretty() formate les résultats de manière lisible et indentée.",
+                tech: "mongo"
+            },
+            {
+                question: "Quel type $type représente String?",
+                options: ["1", "2", "4", "8"],
+                correct: 1,
+                explanation: "Type 2 = String. Autres: 1=Double, 4=Array, 8=Boolean, 9=Date, 10=Null.",
+                tech: "mongo"
+            },
+
+            // ========== REDIS ==========
+            {
+                question: "Que signifie Redis?",
+                options: ["Remote Data System", "Remote Dictionary Server", "Real-time Database", "Rapid Data Index"],
+                correct: 1,
+                explanation: "Redis = Remote Dictionary Server. Base NoSQL en mémoire, modèle clé-valeur.",
+                tech: "redis"
+            },
+            {
+                question: "Où Redis stocke-t-il principalement ses données?",
+                options: ["Disque dur", "SSD", "RAM (mémoire vive)", "Cloud"],
+                correct: 2,
+                explanation: "Redis stocke en RAM pour un accès ultra-rapide. Inconvénient: données perdues si serveur s'arrête.",
+                tech: "redis"
+            },
+            {
+                question: "Quelle commande stocke une paire clé-valeur dans Redis?",
+                options: ["PUT key value", "INSERT key value", "SET key value", "ADD key value"],
+                correct: 2,
+                explanation: "SET key value stocke la paire. Si la clé existe, valeur écrasée.",
+                tech: "redis"
+            },
+            {
+                question: "Quelle commande récupère une valeur dans Redis?",
+                options: ["FETCH key", "GET key", "READ key", "SELECT key"],
+                correct: 1,
+                explanation: "GET key récupère la valeur stockée dans la clé.",
+                tech: "redis"
+            },
+            {
+                question: "Que retourne EXISTS si la clé existe?",
+                options: ["true", "La valeur", "1", "OK"],
+                correct: 2,
+                explanation: "EXISTS retourne 1 si existe, 0 sinon.",
+                tech: "redis"
+            },
+            {
+                question: "Quelle commande incrémente de 1?",
+                options: ["ADD key", "INCR key", "PLUS key", "INCREMENT key"],
+                correct: 1,
+                explanation: "INCR key augmente de 1. INCRBY key N augmente de N.",
+                tech: "redis"
+            },
+            {
+                question: "Différence entre FLUSHDB et FLUSHALL?",
+                options: ["Aucune", "FLUSHDB = base courante, FLUSHALL = toutes les bases", "FLUSHALL plus rapide", "FLUSHDB = 1 clé"],
+                correct: 1,
+                explanation: "FLUSHDB vide la base courante, FLUSHALL vide TOUTES les bases Redis.",
+                tech: "redis"
+            },
+            {
+                question: "LPUSH ajoute un élément où dans une liste?",
+                options: ["À la fin", "Au DÉBUT", "Au milieu", "Aléatoire"],
+                correct: 1,
+                explanation: "LPUSH = Left Push = début. RPUSH = Right Push = fin.",
+                tech: "redis"
+            },
+            {
+                question: "Comment afficher TOUS les éléments d'une liste?",
+                options: ["LGET list", "LALL list", "LRANGE list 0 -1", "LSHOW list"],
+                correct: 2,
+                explanation: "LRANGE list 0 -1 affiche du premier (0) au dernier (-1) élément.",
+                tech: "redis"
+            },
+            {
+                question: "Quelle est la caractéristique principale d'un Set Redis?",
+                options: ["Éléments ordonnés", "Éléments UNIQUES (pas de doublons)", "Taille limitée", "Objets complexes"],
+                correct: 1,
+                explanation: "Un Set stocke des valeurs uniques. Doublons ignorés automatiquement.",
+                tech: "redis"
+            },
+            {
+                question: "Quelle commande ajoute à un Set?",
+                options: ["SADD set elem", "SSET set elem", "SINSERT set elem", "SPUSH set elem"],
+                correct: 0,
+                explanation: "SADD (Set Add) ajoute des éléments, ignore les doublons.",
+                tech: "redis"
+            },
+            {
+                question: "SISMEMBER vérifie quoi?",
+                options: ["Taille du set", "Si élément est membre du set", "Type du set", "Nom du set"],
+                correct: 1,
+                explanation: "SISMEMBER set elem vérifie l'appartenance. Retourne 1 si présent, 0 sinon.",
+                tech: "redis"
+            },
+            {
+                question: "Que retourne SDIFF set1 set2?",
+                options: ["Éléments communs", "Union", "Éléments de set1 PAS dans set2", "Nombre différences"],
+                correct: 2,
+                explanation: "SDIFF = différence. SINTER = intersection (communs). SUNION = union (tous).",
+                tech: "redis"
+            },
+            {
+                question: "Qu'est-ce qu'un Hash dans Redis?",
+                options: ["Fonction cryptage", "Collection de paires champ-valeur", "Liste ordonnée", "Compression"],
+                correct: 1,
+                explanation: "Hash = collection de paires champ-valeur associée à une clé.",
+                tech: "redis"
+            },
+            {
+                question: "Quelle commande définit un champ dans un Hash?",
+                options: ["HPUT hash field val", "HSET hash field val", "HADD hash field val", "HINSERT hash field val"],
+                correct: 1,
+                explanation: "HSET hash champ valeur définit ou met à jour un champ.",
+                tech: "redis"
+            },
+            {
+                question: "HGETALL retourne quoi?",
+                options: ["Une valeur", "TOUTES les paires champ-valeur", "Les clés seulement", "Les valeurs seulement"],
+                correct: 1,
+                explanation: "HGETALL = tout le hash. HKEYS = champs. HVALS = valeurs.",
+                tech: "redis"
+            },
+
+            // ========== CASSANDRA ==========
+            {
+                question: "Comment sont stockées les données dans Cassandra?",
+                options: ["Par lignes", "Par COLONNES", "Par documents", "Par graphes"],
+                correct: 1,
+                explanation: "Base orientée-colonnes: données stockées par colonnes entières, pas par lignes.",
+                tech: "cassandra"
+            },
+            {
+                question: "Équivalent d'une base de données dans Cassandra?",
+                options: ["Table", "Column Family", "Keyspace", "Partition"],
+                correct: 2,
+                explanation: "Keyspace = base de données dans Cassandra.",
+                tech: "cassandra"
+            },
+            {
+                question: "De quoi est composée une colonne Cassandra?",
+                options: ["Juste valeur", "Nom + valeur", "Nom + Valeur + Timestamp", "Clé + document"],
+                correct: 2,
+                explanation: "Colonne = triplet: Nom + Valeur (max 2Go) + Timestamp.",
+                tech: "cassandra"
+            },
+            {
+                question: "Qu'est-ce que la Row Key?",
+                options: ["Nom colonne", "Identifiant UNIQUE de la ligne", "Nom table", "Type requête"],
+                correct: 1,
+                explanation: "Row Key = identifiant unique d'une ligne dans une Column Family.",
+                tech: "cassandra"
+            },
+            {
+                question: "Avantage principal du stockage par colonnes?",
+                options: ["Toutes données lues", "Seules colonnes nécessaires lues", "Jointures rapides", "Insertions rapides"],
+                correct: 1,
+                explanation: "On lit uniquement les colonnes demandées = requêtes analytiques très rapides.",
+                tech: "cassandra"
+            },
+            {
+                question: "Les jointures sont-elles possibles dans Cassandra?",
+                options: ["Oui comme SQL", "NON, pas de jointures", "Seulement INNER JOIN", "Entre Keyspaces"],
+                correct: 1,
+                explanation: "Cassandra ne supporte PAS les jointures. Modélisation différente requise.",
+                tech: "cassandra"
+            },
+            {
+                question: "Quel langage utilise Cassandra?",
+                options: ["SQL standard", "MongoDB Query", "CQL (Cassandra Query Language)", "Redis Commands"],
+                correct: 2,
+                explanation: "CQL = Cassandra Query Language, similaire à SQL mais adapté aux colonnes.",
+                tech: "cassandra"
+            },
+            {
+                question: "Syntaxe pour créer un Keyspace?",
+                options: ["CREATE DATABASE", "CREATE KEYSPACE nom WITH REPLICATION = {...}", "NEW KEYSPACE", "MAKE KEYSPACE"],
+                correct: 1,
+                explanation: "CREATE KEYSPACE nom WITH REPLICATION = {'class': 'SimpleStrategy', 'replication_factor': 1};",
+                tech: "cassandra"
+            },
+            {
+                question: "Que signifie replication_factor?",
+                options: ["Nombre colonnes", "Nombre tables", "Nombre de nœuds pour répliquer", "Taille max"],
+                correct: 2,
+                explanation: "replication_factor = nombre de nœuds où les données sont répliquées (tolérance pannes).",
+                tech: "cassandra"
+            },
+            {
+                question: "Commande pour se positionner dans un Keyspace?",
+                options: ["SELECT", "USE keyspace", "OPEN", "SWITCH"],
+                correct: 1,
+                explanation: "USE nom_keyspace pour se positionner dedans.",
+                tech: "cassandra"
+            },
+            {
+                question: "Inconvénient principal des bases orientées-colonnes?",
+                options: ["Lectures lentes", "Insertions de lignes plus coûteuses", "Pas d'ajout colonnes", "Stockage inefficace"],
+                correct: 1,
+                explanation: "Insérer une ligne = écrire dans plusieurs colonnes séparées = plus coûteux.",
+                tech: "cassandra"
+            },
+            {
+                question: "Stratégie de réplication pour cluster simple/local?",
+                options: ["NetworkTopologyStrategy", "SimpleStrategy", "LocalStrategy", "BasicStrategy"],
+                correct: 1,
+                explanation: "SimpleStrategy pour cluster simple/local. NetworkTopology pour multi-datacenter.",
+                tech: "cassandra"
+            },
+            {
+                question: "Cas d'usage typiques de Cassandra?",
+                options: ["Petites apps", "Réseaux sociaux, IoT, logs, Big Data temps réel", "Jeux vidéo", "Apps bureautiques"],
+                correct: 1,
+                explanation: "Cassandra: réseaux sociaux, IoT, logs, recommandations, Big Data temps réel.",
+                tech: "cassandra"
+            },
+            {
+                question: "D'où vient Cassandra?",
+                options: ["Google", "Amazon", "Facebook (maintenant Apache)", "Microsoft"],
+                correct: 2,
+                explanation: "Cassandra né chez Facebook, maintenant fondation Apache. Architecture inspirée de Dynamo (Amazon).",
+                tech: "cassandra"
+            },
+            {
+                question: "Comment supprimer un Keyspace?",
+                options: ["DELETE KEYSPACE", "REMOVE KEYSPACE", "DROP KEYSPACE nom", "DESTROY KEYSPACE"],
+                correct: 2,
+                explanation: "DROP KEYSPACE nom supprime le keyspace et toutes ses données.",
+                tech: "cassandra"
+            }
+        ];
+
+        // Exercices de commandes basés sur les PDFs
+        const commandExercises = [
+            // ========== MONGODB ==========
+            {
+                task: "Créer/utiliser une base de données <span class='highlight'>ecole</span>",
+                solution: "use ecole",
+                tech: "mongo"
+            },
+            {
+                task: "Créer une collection <span class='highlight'>etudiants</span>",
+                solution: "db.createCollection('etudiants')",
+                tech: "mongo"
+            },
+            {
+                task: "Insérer un étudiant: nom='hamdaoui', classe='5IIR', certifications=[{titre:'NOSQL'}, {titre:'JAVA'}]",
+                solution: `db.etudiants.insertOne({
+    nom: 'hamdaoui',
+    classe: '5IIR',
+    certifications: [{titre: 'NOSQL'}, {titre: 'JAVA'}]
+})`,
+                tech: "mongo"
+            },
+            {
+                task: "Afficher les étudiants de classe <span class='highlight'>5IIR</span> avec certification <span class='highlight'>NOSQL</span>",
+                solution: `db.etudiants.find({
+    classe: '5IIR',
+    'certifications.titre': 'NOSQL'
+}).pretty()`,
+                tech: "mongo"
+            },
+            {
+                task: "Renommer le champ <span class='highlight'>classe</span> en <span class='highlight'>groupe</span> pour tous",
+                solution: `db.etudiants.updateMany({}, {$rename: {'classe': 'groupe'}})`,
+                tech: "mongo"
+            },
+            {
+                task: "Afficher étudiants des groupes <span class='highlight'>GI</span>, <span class='highlight'>5IIR3</span> ou <span class='highlight'>finance</span>",
+                solution: `db.etudiants.find({
+    $or: [{groupe: 'GI'}, {groupe: '5IIR3'}, {groupe: 'finance'}]
+}).pretty()`,
+                tech: "mongo"
+            },
+            {
+                task: "Modifier le groupe de <span class='highlight'>hamdaoui</span> en <span class='highlight'>GI</span>",
+                solution: `db.etudiants.updateOne({nom: 'hamdaoui'}, {$set: {groupe: 'GI'}})`,
+                tech: "mongo"
+            },
+            {
+                task: "Supprimer la collection <span class='highlight'>etudiants</span>",
+                solution: "db.etudiants.drop()",
+                tech: "mongo"
+            },
+            {
+                task: "Trouver étudiants dont le nom commence par <span class='highlight'>h</span>",
+                solution: `db.etudiants.find({nom: /^h/i}).pretty()`,
+                tech: "mongo"
+            },
+            {
+                task: "Augmenter l'âge de tous les étudiants de <span class='highlight'>1</span>",
+                solution: `db.etudiants.updateMany({}, {$inc: {age: 1}})`,
+                tech: "mongo"
+            },
+            {
+                task: "Ajouter certification <span class='highlight'>Python</span> à <span class='highlight'>hamdaoui</span>",
+                solution: `db.etudiants.updateOne({nom: 'hamdaoui'}, {$push: {certifications: {titre: 'Python'}}})`,
+                tech: "mongo"
+            },
+            {
+                task: "Supprimer le champ <span class='highlight'>age</span> de tous les documents",
+                solution: `db.etudiants.updateMany({}, {$unset: {age: 1}})`,
+                tech: "mongo"
+            },
+
+            // ========== REDIS ==========
+            {
+                task: "Stocker la valeur <span class='highlight'>25</span> dans la clé <span class='highlight'>age</span>",
+                solution: "SET age 25",
+                tech: "redis"
+            },
+            {
+                task: "Récupérer la valeur de <span class='highlight'>age</span>",
+                solution: "GET age",
+                tech: "redis"
+            },
+            {
+                task: "Vérifier si la clé <span class='highlight'>nom</span> existe",
+                solution: "EXISTS nom",
+                tech: "redis"
+            },
+            {
+                task: "Incrémenter <span class='highlight'>age</span> de <span class='highlight'>5</span>",
+                solution: "INCRBY age 5",
+                tech: "redis"
+            },
+            {
+                task: "Supprimer la clé <span class='highlight'>age</span>",
+                solution: "DEL age",
+                tech: "redis"
+            },
+            {
+                task: "Créer liste <span class='highlight'>pays</span> avec 'france', 'maroc', 'espagne'",
+                solution: "RPUSH pays france maroc espagne",
+                tech: "redis"
+            },
+            {
+                task: "Afficher TOUS les éléments de <span class='highlight'>pays</span>",
+                solution: "LRANGE pays 0 -1",
+                tech: "redis"
+            },
+            {
+                task: "Ajouter <span class='highlight'>allemagne</span> au DÉBUT de <span class='highlight'>pays</span>",
+                solution: "LPUSH pays allemagne",
+                tech: "redis"
+            },
+            {
+                task: "Créer Set <span class='highlight'>users</span> avec 'zineb', 'amine', 'ali'",
+                solution: "SADD users zineb amine ali",
+                tech: "redis"
+            },
+            {
+                task: "Vérifier si <span class='highlight'>amine</span> est dans <span class='highlight'>users</span>",
+                solution: "SISMEMBER users amine",
+                tech: "redis"
+            },
+            {
+                task: "Afficher tous les membres de <span class='highlight'>users</span>",
+                solution: "SMEMBERS users",
+                tech: "redis"
+            },
+            {
+                task: "Créer Hash <span class='highlight'>etudiant</span> avec nom='Ahmed', age=22",
+                solution: "HSET etudiant nom Ahmed age 22",
+                tech: "redis"
+            },
+            {
+                task: "Récupérer le <span class='highlight'>nom</span> du Hash <span class='highlight'>etudiant</span>",
+                solution: "HGET etudiant nom",
+                tech: "redis"
+            },
+            {
+                task: "Afficher TOUT le Hash <span class='highlight'>etudiant</span>",
+                solution: "HGETALL etudiant",
+                tech: "redis"
+            },
+
+            // ========== CASSANDRA ==========
+            {
+                task: "Créer Keyspace <span class='highlight'>ecole</span> (SimpleStrategy, replication=1)",
+                solution: `CREATE KEYSPACE ecole WITH REPLICATION = {'class': 'SimpleStrategy', 'replication_factor': 1};`,
+                tech: "cassandra"
+            },
+            {
+                task: "Se positionner dans le Keyspace <span class='highlight'>ecole</span>",
+                solution: "USE ecole;",
+                tech: "cassandra"
+            },
+            {
+                task: "Créer table <span class='highlight'>etudiant</span> (id UUID PRIMARY KEY, nom text, filiere text)",
+                solution: `CREATE TABLE etudiant (
+    id UUID PRIMARY KEY,
+    nom text,
+    filiere text
+);`,
+                tech: "cassandra"
+            },
+            {
+                task: "Insérer: nom='Nadia', filiere='Info' (UUID auto)",
+                solution: `INSERT INTO etudiant (id, nom, filiere) VALUES (uuid(), 'Nadia', 'Info');`,
+                tech: "cassandra"
+            },
+            {
+                task: "Afficher tous les étudiants",
+                solution: "SELECT * FROM etudiant;",
+                tech: "cassandra"
+            },
+            {
+                task: "Ajouter colonne <span class='highlight'>age</span> (int) à table etudiant",
+                solution: "ALTER TABLE etudiant ADD age int;",
+                tech: "cassandra"
+            },
+            {
+                task: "Supprimer colonne <span class='highlight'>age</span> de table etudiant",
+                solution: "ALTER TABLE etudiant DROP age;",
+                tech: "cassandra"
+            },
+            {
+                task: "Supprimer la table <span class='highlight'>etudiant</span>",
+                solution: "DROP TABLE etudiant;",
+                tech: "cassandra"
+            },
+            {
+                task: "Supprimer le Keyspace <span class='highlight'>ecole</span>",
+                solution: "DROP KEYSPACE ecole;",
+                tech: "cassandra"
+            }
+        ];
+
+        // Aide-mémoire
+        const cheatsheetData = [
+            // MONGODB
+            {
+                title: "🍃 MongoDB - CRUD",
+                code: `db.col.insertOne({...})
+db.col.find({condition}).pretty()
+db.col.updateOne({filtre}, {$set: {...}})
+db.col.updateMany({}, {$set: {...}})
+db.col.remove({condition})`,
+                tech: "mongo"
+            },
+            {
+                title: "🍃 MongoDB - Opérateurs",
+                code: `$set    : modifier valeur
+$unset  : supprimer champ
+$inc    : incrémenter
+$push   : ajouter au tableau
+$rename : renommer champ
+$exists : champ existe?
+$regex  : expression régulière
+$or     : OU logique
+$and    : ET logique`,
+                tech: "mongo"
+            },
+            {
+                title: "🍃 MongoDB - Comparaison",
+                code: `$eq  : égal        $ne  : différent
+$gt  : >           $gte : >=
+$lt  : <           $lte : <=
+$in  : dans liste  $nin : pas dans`,
+                tech: "mongo"
+            },
+            {
+                title: "🔴 Redis - Strings",
+                code: `SET key value     # Stocker
+GET key           # Récupérer
+EXISTS key        # Existe? (1/0)
+DEL key           # Supprimer
+INCR key          # +1
+INCRBY key N      # +N
+DECR key          # -1`,
+                tech: "redis"
+            },
+            {
+                title: "🔴 Redis - Listes",
+                code: `LPUSH list val    # Ajouter DÉBUT
+RPUSH list val    # Ajouter FIN
+LRANGE list 0 -1  # Afficher tout
+LLEN list         # Longueur
+LPOP list         # Suppr début
+RPOP list         # Suppr fin`,
+                tech: "redis"
+            },
+            {
+                title: "🔴 Redis - Sets",
+                code: `SADD set elem     # Ajouter
+SREM set elem     # Supprimer
+SMEMBERS set      # Afficher
+SISMEMBER set e   # Est membre?
+SCARD set         # Compter
+SDIFF s1 s2       # Différence
+SINTER s1 s2      # Intersection
+SUNION s1 s2      # Union`,
+                tech: "redis"
+            },
+            {
+                title: "🔴 Redis - Hash",
+                code: `HSET h field val  # Définir
+HGET h field      # Récupérer
+HGETALL h         # Tout
+HKEYS h           # Clés
+HVALS h           # Valeurs
+HDEL h field      # Supprimer
+HEXISTS h field   # Existe?
+HINCRBY h f N     # +N`,
+                tech: "redis"
+            },
+            {
+                title: "🔷 Cassandra - Keyspace",
+                code: `CREATE KEYSPACE nom WITH REPLICATION = {
+  'class': 'SimpleStrategy',
+  'replication_factor': 1
+};
+USE nom;
+DROP KEYSPACE nom;`,
+                tech: "cassandra"
+            },
+            {
+                title: "🔷 Cassandra - Tables",
+                code: `CREATE TABLE nom (
+  id UUID PRIMARY KEY,
+  col1 text,
+  col2 int
+);
+ALTER TABLE nom ADD col type;
+ALTER TABLE nom DROP col;
+DROP TABLE nom;`,
+                tech: "cassandra"
+            },
+            {
+                title: "🔷 Cassandra - CRUD",
+                code: `INSERT INTO t (cols) VALUES (vals);
+SELECT * FROM t;
+SELECT col1, col2 FROM t;
+UPDATE t SET col=val WHERE key=val;
+DELETE FROM t WHERE key=val;`,
+                tech: "cassandra"
+            },
+            {
+                title: "🔷 Cassandra - Structure",
+                code: `Keyspace    → Base de données
+Table       → Column Family
+Row Key     → ID unique ligne
+Colonne     → Nom + Valeur + Timestamp
+Partition   → Lignes même nœud`,
+                tech: "cassandra"
+            },
+            {
+                title: "📊 Comparatif NoSQL",
+                code: `MongoDB   : Document (JSON/BSON)
+Redis     : Clé-Valeur (en RAM)
+Cassandra : Orienté-Colonnes
+
+Mongo  → Flexible, requêtes riches
+Redis  → Ultra-rapide, cache
+Cassan → Big Data, analytique`,
+                tech: "all"
+            }
+        ];
+
+        // ==================== LOGIQUE ====================
+        
+        let score = 0;
+        let answered = 0;
+        let currentTech = 'all';
+        let currentColor = '--mongo-color';
+
+        function getFilteredQuestions() {
+            if (currentTech === 'all') return theoryQuestions;
+            return theoryQuestions.filter(q => q.tech === currentTech);
+        }
+
+        function getFilteredCommands() {
+            if (currentTech === 'all') return commandExercises;
+            return commandExercises.filter(c => c.tech === currentTech);
+        }
+
+        function getFilteredCheatsheet() {
+            if (currentTech === 'all') return cheatsheetData;
+            return cheatsheetData.filter(c => c.tech === currentTech || c.tech === 'all');
+        }
+
+        function setTech(tech) {
+            currentTech = tech;
+            document.querySelectorAll('.tech-btn').forEach(b => b.classList.remove('active'));
+            
+            if (tech === 'all') {
+                document.querySelector('.tech-btn.mongo').classList.add('active');
+                currentColor = '--mongo-color';
+            } else if (tech === 'mongo') {
+                document.querySelectorAll('.tech-btn.mongo')[1].classList.add('active');
+                currentColor = '--mongo-color';
+            } else if (tech === 'redis') {
+                document.querySelector('.tech-btn.redis').classList.add('active');
+                currentColor = '--redis-color';
+            } else {
+                document.querySelector('.tech-btn.cassandra').classList.add('active');
+                currentColor = '--cassandra-color';
+            }
+
+            document.documentElement.style.setProperty('--current-accent', `var(${currentColor})`);
+            
+            renderAll();
+        }
+
+        function renderAll() {
+            const filteredQ = getFilteredQuestions();
+            const filteredC = getFilteredCommands();
+            document.getElementById('total').textContent = filteredQ.length + filteredC.length;
+            
+            renderTheoryQuestions();
+            renderCommandExercises();
+            renderCheatsheet();
+            updateStats();
+        }
+
+        function updateStats() {
+            const filteredQ = getFilteredQuestions();
+            const filteredC = getFilteredCommands();
+            
+            let filteredScore = 0;
+            let filteredAnswered = 0;
+
+            filteredQ.forEach((q, i) => {
+                const globalIndex = theoryQuestions.indexOf(q);
+                const card = document.getElementById(`theory-${globalIndex}`);
+                if (card && card.dataset.answered) {
+                    filteredAnswered++;
+                    if (card.dataset.correct === 'true') filteredScore++;
+                }
+            });
+
+            filteredC.forEach((c, i) => {
+                const globalIndex = commandExercises.indexOf(c);
+                const card = document.getElementById(`command-${globalIndex}`);
+                if (card && card.dataset.answered) {
+                    filteredAnswered++;
+                    if (card.dataset.scored === 'true') filteredScore++;
+                }
+            });
+
+            document.getElementById('score').textContent = filteredScore;
+            document.getElementById('answered').textContent = filteredAnswered;
+            
+            const total = filteredQ.length + filteredC.length;
+            const progress = total > 0 ? (filteredAnswered / total) * 100 : 0;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function renderTheoryQuestions() {
+            const container = document.getElementById('theoryQuestions');
+            const filtered = getFilteredQuestions();
+            
+            container.innerHTML = filtered.map((q, displayIndex) => {
+                const globalIndex = theoryQuestions.indexOf(q);
+                return `
+                <div class="card" id="theory-${globalIndex}">
+                    <div class="card-header">
+                        <span class="question-number">Q${displayIndex + 1}</span>
+                        <span class="tech-badge ${q.tech}">${q.tech}</span>
+                    </div>
+                    <p class="question-text">${q.question}</p>
+                    <div class="options">
+                        ${q.options.map((opt, j) => `
+                            <div class="option" onclick="selectOption(${globalIndex}, ${j})">
+                                <span class="option-letter">${String.fromCharCode(65 + j)}</span>
+                                <span>${opt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="explanation" id="explanation-${globalIndex}">
+                        <div class="explanation-title">💡 Explication</div>
+                        <p>${q.explanation}</p>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function selectOption(qIndex, optIndex) {
+            const card = document.getElementById(`theory-${qIndex}`);
+            const options = card.querySelectorAll('.option');
+            const explanation = document.getElementById(`explanation-${qIndex}`);
+            
+            if (card.dataset.answered) return;
+            card.dataset.answered = true;
+
+            const correct = theoryQuestions[qIndex].correct;
+            
+            options.forEach((opt, i) => {
+                opt.style.pointerEvents = 'none';
+                if (i === correct) opt.classList.add('correct');
+                else if (i === optIndex) opt.classList.add('wrong');
+            });
+
+            card.dataset.correct = (optIndex === correct).toString();
+            explanation.classList.add('show');
+            updateStats();
+        }
+
+        function renderCommandExercises() {
+            const container = document.getElementById('commandExercises');
+            const filtered = getFilteredCommands();
+            
+            container.innerHTML = filtered.map((ex, displayIndex) => {
+                const globalIndex = commandExercises.indexOf(ex);
+                return `
+                <div class="card" id="command-${globalIndex}">
+                    <div class="card-header">
+                        <span class="question-number">Ex${displayIndex + 1}</span>
+                        <span class="tech-badge ${ex.tech}">${ex.tech}</span>
+                    </div>
+                    <p class="command-task">${ex.task}</p>
+                    <textarea class="code-input" id="input-${globalIndex}" placeholder="Écris ta commande ici..."></textarea>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="checkCommand(${globalIndex})">Vérifier</button>
+                        <button class="btn btn-secondary" onclick="showSolution(${globalIndex})">Solution</button>
+                    </div>
+                    <div class="solution-box" id="solution-${globalIndex}">
+                        <pre>${ex.solution}</pre>
+                    </div>
+                    <div id="result-${globalIndex}"></div>
+                </div>
+            `}).join('');
+        }
+
+        function showSolution(index) {
+            document.getElementById(`solution-${index}`).classList.add('show');
+            const card = document.getElementById(`command-${index}`);
+            if (!card.dataset.answered) {
+                card.dataset.answered = true;
+                updateStats();
+            }
+        }
+
+        function checkCommand(index) {
+            const input = document.getElementById(`input-${index}`).value.trim();
+            const solution = commandExercises[index].solution;
+            const resultDiv = document.getElementById(`result-${index}`);
+            const card = document.getElementById(`command-${index}`);
+
+            const normalize = (s) => s.toLowerCase().replace(/\s+/g, ' ').replace(/['"]/g, "'").replace(/;?\s*$/, '').trim();
+            
+            const isCorrect = normalize(input) === normalize(solution) || 
+                             normalize(solution).includes(normalize(input)) ||
+                             normalize(input).includes(normalize(solution).split('\n')[0]);
+
+            if (isCorrect) {
+                resultDiv.innerHTML = '<div class="result-badge success">✅ Correct!</div>';
+                card.dataset.scored = 'true';
+            } else {
+                resultDiv.innerHTML = '<div class="result-badge error">❌ Vérifie ta syntaxe</div>';
+            }
+
+            if (!card.dataset.answered) {
+                card.dataset.answered = true;
+            }
+            updateStats();
+        }
+
+        function renderCheatsheet() {
+            const container = document.getElementById('cheatsheetGrid');
+            const filtered = getFilteredCheatsheet();
+            
+            container.innerHTML = filtered.map(item => `
+                <div class="cheat-card">
+                    <div class="cheat-title">${item.title}</div>
+                    <div class="cheat-code">${item.code}</div>
+                </div>
+            `).join('');
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+        });
+    </script>
+</body>
+</html>
+

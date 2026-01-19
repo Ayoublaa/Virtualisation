@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cassandra Exam Prep 🔷</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0b1120;
+            --bg-secondary: #131c2e;
+            --bg-card: #1a2744;
+            --accent: #1eb5eb;
+            --accent-dim: #1eb5eb25;
+            --accent-bright: #5fd4ff;
+            --accent-purple: #a855f7;
+            --text-primary: #e8edf5;
+            --text-secondary: #7d8da6;
+            --success: #22c55e;
+            --warning: #eab308;
+            --danger: #ef4444;
+            --code-bg: #080d18;
+            --border: #2a3a5a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(ellipse at 0% 0%, rgba(30, 181, 235, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 100% 100%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+                linear-gradient(180deg, var(--bg-primary) 0%, #0a0f1a 100%);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cassandra-logo {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-purple));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cassandra-logo::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .info-banner {
+            background: linear-gradient(90deg, var(--accent-dim), transparent);
+            border-left: 3px solid var(--accent);
+            padding: 1rem 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .info-banner p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .info-banner strong {
+            color: var(--accent-bright);
+        }
+
+        /* Architecture Visual */
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .arch-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .arch-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px var(--accent-dim);
+        }
+
+        .arch-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-purple));
+            border-radius: 12px 12px 0 0;
+        }
+
+        .arch-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .arch-name {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            color: var(--accent-bright);
+        }
+
+        .arch-desc {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: var(--bg-card);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+            min-width: 140px;
+            position: relative;
+        }
+
+        .stat::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-purple));
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: var(--bg-secondary);
+            padding: 0.5rem;
+            border-radius: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 1rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 12px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-purple));
+            color: white;
+            font-weight: 600;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 30px var(--accent-dim);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, var(--accent), var(--accent-purple));
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .category-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .category-badge.concept { border-color: #22c55e; color: #22c55e; }
+        .category-badge.structure { border-color: #f59e0b; color: #f59e0b; }
+        .category-badge.cql { border-color: var(--accent); color: var(--accent); }
+        .category-badge.comparison { border-color: var(--accent-purple); color: var(--accent-purple); }
+
+        .question-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            padding: 1rem 1.25rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .option:hover {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(34, 197, 94, 0.15);
+        }
+
+        .option.wrong {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.15);
+        }
+
+        .option-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .option.correct .option-letter {
+            background: var(--success);
+            color: white;
+        }
+
+        .option.wrong .option-letter {
+            background: var(--danger);
+            color: white;
+        }
+
+        .explanation {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--code-bg);
+            border-radius: 10px;
+            border-left: 3px solid var(--accent);
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .explanation-title {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Command Practice */
+        .command-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .command-task {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .code-input {
+            width: 100%;
+            background: var(--code-bg);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            resize: vertical;
+            min-height: 80px;
+            transition: border-color 0.3s ease;
+            margin: 1rem 0;
+        }
+
+        .code-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-purple));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px var(--accent-dim);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+        }
+
+        .solution-box {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--code-bg);
+            border-radius: 10px;
+            display: none;
+        }
+
+        .solution-box.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .solution-box pre {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent-bright);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .result-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .result-badge.success {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--success);
+        }
+
+        .result-badge.error {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+
+        /* Cheatsheet */
+        .cheatsheet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cheat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .cheat-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .cheat-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cheat-code {
+            background: var(--code-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            overflow-x: auto;
+        }
+
+        .cheat-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.75rem;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table th {
+            background: var(--bg-secondary);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover td {
+            background: var(--accent-dim);
+        }
+
+        /* Progress bar */
+        .progress-container {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            height: 8px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-purple));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .container { padding: 1rem; }
+            .stats-bar { gap: 1rem; }
+            .stat { padding: 0.75rem 1.25rem; min-width: 100px; }
+            .tab { padding: 0.75rem 1rem; font-size: 0.85rem; }
+            .cassandra-logo { width: 50px; height: 50px; font-size: 1.5rem; }
+            .architecture-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--code-bg);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: var(--accent-bright);
+        }
+
+        .keyword {
+            color: var(--accent-purple);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="cassandra-logo">🔷</div>
+                <h1>Cassandra Exam Prep</h1>
+            </div>
+            <p class="subtitle">Maîtrise le modèle orienté-colonnes avec CQL 🚀</p>
+        </header>
+
+        <div class="info-banner">
+            <p><strong>Cassandra</strong> est une base de données NoSQL orientée-colonnes de la fondation Apache. 
+            Les données sont stockées par <strong>colonnes</strong> (pas par lignes), ce qui accélère les requêtes analytiques.
+            Le langage de requête est <strong>CQL</strong> (Cassandra Query Language), similaire au SQL.</p>
+        </div>
+
+        <!-- Architecture Visual -->
+        <div class="architecture-grid">
+            <div class="arch-card">
+                <div class="arch-icon">🗄️</div>
+                <div class="arch-name">Keyspace</div>
+                <div class="arch-desc">= Base de données</div>
+            </div>
+            <div class="arch-card">
+                <div class="arch-icon">📊</div>
+                <div class="arch-name">Table</div>
+                <div class="arch-desc">= Column Family</div>
+            </div>
+            <div class="arch-card">
+                <div class="arch-icon">🔑</div>
+                <div class="arch-name">Row Key</div>
+                <div class="arch-desc">= Identifiant unique</div>
+            </div>
+            <div class="arch-card">
+                <div class="arch-icon">📝</div>
+                <div class="arch-name">Colonne</div>
+                <div class="arch-desc">= Nom + Valeur + Timestamp</div>
+            </div>
+            <div class="arch-card">
+                <div class="arch-icon">📦</div>
+                <div class="arch-name">Partition</div>
+                <div class="arch-desc">= Lignes sur même nœud</div>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-value" id="score">0</div>
+                <div class="stat-label">Score</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="answered">0</div>
+                <div class="stat-label">Répondu</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="total">40</div>
+                <div class="stat-label">Total</div>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('theory')">📚 Questions de Cours</button>
+            <button class="tab" onclick="showSection('commands')">💻 Commandes CQL</button>
+            <button class="tab" onclick="showSection('cheatsheet')">📋 Aide-Mémoire</button>
+        </div>
+
+        <!-- Theory Questions Section -->
+        <div id="theory" class="section active">
+            <div id="theoryQuestions"></div>
+        </div>
+
+        <!-- Command Practice Section -->
+        <div id="commands" class="section">
+            <div id="commandExercises"></div>
+        </div>
+
+        <!-- Cheatsheet Section -->
+        <div id="cheatsheet" class="section">
+            <h3 style="color: var(--accent); margin-bottom: 1rem;">📊 Comparaison Relationnel vs Colonnes</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Aspect</th>
+                    <th>Base Relationnelle</th>
+                    <th>Cassandra (Colonnes)</th>
+                </tr>
+                <tr>
+                    <td>Stockage</td>
+                    <td>Par lignes</td>
+                    <td>Par colonnes</td>
+                </tr>
+                <tr>
+                    <td>Schéma</td>
+                    <td>Rigide</td>
+                    <td>Flexible</td>
+                </tr>
+                <tr>
+                    <td>Langage</td>
+                    <td>SQL</td>
+                    <td>CQL</td>
+                </tr>
+                <tr>
+                    <td>Jointures</td>
+                    <td>Possibles</td>
+                    <td>Pas de jointures</td>
+                </tr>
+                <tr>
+                    <td>Lecture</td>
+                    <td>Ligne complète</td>
+                    <td>Colonnes sélectives</td>
+                </tr>
+            </table>
+            <div class="cheatsheet-grid" id="cheatsheetGrid"></div>
+        </div>
+    </div>
+
+    <script>
+        // Theory Questions Data
+        const theoryQuestions = [
+            {
+                question: "Comment les données sont-elles stockées dans une base orientée-colonnes?",
+                options: [
+                    "Par lignes complètes",
+                    "Par colonnes entières",
+                    "Par documents JSON",
+                    "Par paires clé-valeur simples"
+                ],
+                correct: 1,
+                explanation: "Dans une base orientée-colonnes, les données sont stockées par colonnes entières plutôt que par lignes complètes. Cela accélère les requêtes analytiques car seules les colonnes nécessaires sont lues.",
+                category: "concept"
+            },
+            {
+                question: "Quel est l'équivalent d'une base de données dans Cassandra?",
+                options: [
+                    "Table",
+                    "Column Family",
+                    "Keyspace",
+                    "Partition"
+                ],
+                correct: 2,
+                explanation: "Le Keyspace est l'équivalent d'une base de données dans Cassandra. Il contient les Column Families (tables).",
+                category: "structure"
+            },
+            {
+                question: "Qu'est-ce qu'une Column Family dans Cassandra?",
+                options: [
+                    "Une base de données",
+                    "Un regroupement de lignes (équivalent d'une table)",
+                    "Une colonne simple",
+                    "Un type de données"
+                ],
+                correct: 1,
+                explanation: "Une Column Family est un regroupement de lignes, équivalent à une table dans un SGBDR. Elle est aussi appelée Table dans CQL.",
+                category: "structure"
+            },
+            {
+                question: "De quoi est composée une colonne dans Cassandra?",
+                options: [
+                    "Juste une valeur",
+                    "Nom et valeur",
+                    "Nom, valeur et timestamp",
+                    "Clé et document"
+                ],
+                correct: 2,
+                explanation: "Une colonne dans Cassandra est un triplet: Nom + Valeur (max 2Go) + Timestamp (pour la mise à jour la plus récente).",
+                category: "structure"
+            },
+            {
+                question: "Qu'est-ce que la Row Key dans Cassandra?",
+                options: [
+                    "Le nom d'une colonne",
+                    "L'identifiant unique d'une ligne",
+                    "Le nom d'une table",
+                    "Un type de requête"
+                ],
+                correct: 1,
+                explanation: "La Row Key est l'identifiant unique qui permet d'identifier une ligne dans une Column Family.",
+                category: "structure"
+            },
+            {
+                question: "Quel est le principal avantage du stockage par colonnes pour les requêtes?",
+                options: [
+                    "Toutes les données sont lues",
+                    "Seules les colonnes nécessaires sont lues",
+                    "Les jointures sont plus rapides",
+                    "Les insertions sont plus rapides"
+                ],
+                correct: 1,
+                explanation: "Le stockage par colonnes permet de lire uniquement les colonnes demandées dans une requête, ce qui est beaucoup plus rapide pour les analyses.",
+                category: "concept"
+            },
+            {
+                question: "Pourquoi la compression est-elle efficace dans les bases orientées-colonnes?",
+                options: [
+                    "Les données sont plus petites",
+                    "Les données d'une même colonne se ressemblent",
+                    "Il y a moins de colonnes",
+                    "Le timestamp compresse les données"
+                ],
+                correct: 1,
+                explanation: "Quand les données d'une colonne se ressemblent (même type, valeurs similaires), on peut facilement compresser la colonne entière.",
+                category: "concept"
+            },
+            {
+                question: "Quel est le principal inconvénient des bases orientées-colonnes?",
+                options: [
+                    "Les lectures sont lentes",
+                    "L'insertion de nouvelles lignes est plus coûteuse",
+                    "On ne peut pas ajouter de colonnes",
+                    "Le stockage est inefficace"
+                ],
+                correct: 1,
+                explanation: "L'insertion d'une ligne est plus coûteuse car il faut écrire dans plusieurs colonnes stockées séparément. Par contre, ajouter des colonnes est facile.",
+                category: "concept"
+            },
+            {
+                question: "Les jointures sont-elles possibles dans Cassandra?",
+                options: [
+                    "Oui, comme en SQL",
+                    "Non, pas de jointures",
+                    "Seulement les INNER JOIN",
+                    "Seulement entre Keyspaces"
+                ],
+                correct: 1,
+                explanation: "Cassandra ne supporte pas les jointures. C'est un des inconvénients du modèle orienté-colonnes. La modélisation doit être pensée différemment.",
+                category: "comparison"
+            },
+            {
+                question: "Quel langage de requête utilise Cassandra?",
+                options: [
+                    "SQL standard",
+                    "MongoDB Query Language",
+                    "CQL (Cassandra Query Language)",
+                    "Redis Commands"
+                ],
+                correct: 2,
+                explanation: "Cassandra utilise CQL (Cassandra Query Language), un langage similaire à SQL mais adapté au modèle orienté-colonnes.",
+                category: "cql"
+            },
+            {
+                question: "Quelle est la syntaxe pour créer un Keyspace?",
+                options: [
+                    "CREATE DATABASE keyspace_name",
+                    "CREATE KEYSPACE keyspace_name WITH REPLICATION = {...}",
+                    "NEW KEYSPACE keyspace_name",
+                    "MAKE KEYSPACE keyspace_name"
+                ],
+                correct: 1,
+                explanation: "La syntaxe est: CREATE KEYSPACE nom WITH REPLICATION = {'class': 'SimpleStrategy', 'replication_factor': 1};",
+                category: "cql"
+            },
+            {
+                question: "Que signifie 'replication_factor' dans la création d'un Keyspace?",
+                options: [
+                    "Le nombre de colonnes",
+                    "Le nombre de tables",
+                    "Le nombre de nœuds sur lesquels les données sont répliquées",
+                    "La taille maximale des données"
+                ],
+                correct: 2,
+                explanation: "replication_factor définit le nombre de nœuds sur lesquels les données doivent être répliquées pour la tolérance aux pannes.",
+                category: "cql"
+            },
+            {
+                question: "Quelle commande permet de se positionner dans un Keyspace?",
+                options: [
+                    "SELECT keyspace_name",
+                    "USE keyspace_name",
+                    "OPEN keyspace_name",
+                    "SWITCH keyspace_name"
+                ],
+                correct: 1,
+                explanation: "La commande USE keyspace_name permet de se positionner dans un Keyspace pour y exécuter des requêtes.",
+                category: "cql"
+            },
+            {
+                question: "Comment supprimer un Keyspace?",
+                options: [
+                    "DELETE KEYSPACE nom",
+                    "REMOVE KEYSPACE nom",
+                    "DROP KEYSPACE nom",
+                    "DESTROY KEYSPACE nom"
+                ],
+                correct: 2,
+                explanation: "DROP KEYSPACE nom_keyspace supprime le Keyspace et toutes ses données.",
+                category: "cql"
+            },
+            {
+                question: "Quelle est la syntaxe pour créer une table avec clé primaire?",
+                options: [
+                    "CREATE TABLE nom (col1 type PRIMARY KEY, ...)",
+                    "CREATE TABLE nom (col1 type, ... PRIMARY KEY(col1))",
+                    "Les deux syntaxes sont valides",
+                    "NEW TABLE nom (...)"
+                ],
+                correct: 2,
+                explanation: "Les deux syntaxes sont valides: PRIMARY KEY après le type de la colonne, ou PRIMARY KEY(colonne) à la fin.",
+                category: "cql"
+            },
+            {
+                question: "Comment ajouter une colonne à une table existante?",
+                options: [
+                    "ADD COLUMN table colonne type",
+                    "ALTER TABLE table ADD colonne type",
+                    "UPDATE TABLE table ADD colonne type",
+                    "INSERT COLUMN table colonne type"
+                ],
+                correct: 1,
+                explanation: "ALTER TABLE nom_table ADD nom_colonne type permet d'ajouter une nouvelle colonne à une table existante.",
+                category: "cql"
+            },
+            {
+                question: "Comment supprimer une colonne d'une table?",
+                options: [
+                    "DELETE COLUMN table colonne",
+                    "ALTER TABLE table DROP colonne",
+                    "REMOVE table.colonne",
+                    "UPDATE TABLE table REMOVE colonne"
+                ],
+                correct: 1,
+                explanation: "ALTER TABLE nom_table DROP nom_colonne permet de supprimer une colonne d'une table.",
+                category: "cql"
+            },
+            {
+                question: "Quelle commande insère une nouvelle ligne?",
+                options: [
+                    "ADD INTO table VALUES (...)",
+                    "INSERT INTO table (cols) VALUES (vals)",
+                    "PUT INTO table VALUES (...)",
+                    "CREATE ROW table (...)"
+                ],
+                correct: 1,
+                explanation: "INSERT INTO table (colonnes) VALUES (valeurs) insère une nouvelle ligne. La clé primaire est obligatoire.",
+                category: "cql"
+            },
+            {
+                question: "Que faut-il obligatoirement spécifier lors d'un INSERT?",
+                options: [
+                    "Toutes les colonnes",
+                    "La clé primaire",
+                    "Le timestamp",
+                    "Le replication_factor"
+                ],
+                correct: 1,
+                explanation: "La clé primaire doit obligatoirement être insérée lors d'un INSERT dans Cassandra.",
+                category: "cql"
+            },
+            {
+                question: "Quelle est la syntaxe pour mettre à jour une ligne?",
+                options: [
+                    "MODIFY table SET col=val WHERE key=val",
+                    "UPDATE table SET col=val WHERE key=val",
+                    "CHANGE table col=val WHERE key=val",
+                    "ALTER ROW table SET col=val"
+                ],
+                correct: 1,
+                explanation: "UPDATE table SET colonne='valeur' WHERE cle_primaire='valeur' met à jour une ligne existante.",
+                category: "cql"
+            },
+            {
+                question: "Comment supprimer une ligne dans Cassandra?",
+                options: [
+                    "REMOVE FROM table WHERE key=val",
+                    "DELETE FROM table WHERE key=val",
+                    "DROP ROW FROM table WHERE key=val",
+                    "ERASE FROM table WHERE key=val"
+                ],
+                correct: 1,
+                explanation: "DELETE FROM table WHERE cle=valeur supprime une ou plusieurs lignes correspondant à la condition.",
+                category: "cql"
+            },
+            {
+                question: "Comment supprimer une table (Column Family)?",
+                options: [
+                    "DELETE TABLE nom",
+                    "DROP TABLE nom ou DROP COLUMNFAMILY nom",
+                    "REMOVE TABLE nom",
+                    "DESTROY TABLE nom"
+                ],
+                correct: 1,
+                explanation: "DROP TABLE nom ou DROP COLUMNFAMILY nom supprime une table et toutes ses données.",
+                category: "cql"
+            },
+            {
+                question: "Quel type utiliser pour un identifiant unique auto-généré?",
+                options: [
+                    "INT AUTO_INCREMENT",
+                    "UUID",
+                    "SERIAL",
+                    "AUTO_ID"
+                ],
+                correct: 1,
+                explanation: "UUID est utilisé pour les identifiants uniques. On peut utiliser uuid() pour générer automatiquement un UUID.",
+                category: "cql"
+            },
+            {
+                question: "Quelle est la stratégie de réplication pour un cluster simple/local?",
+                options: [
+                    "NetworkTopologyStrategy",
+                    "SimpleStrategy",
+                    "LocalStrategy",
+                    "BasicStrategy"
+                ],
+                correct: 1,
+                explanation: "SimpleStrategy est utilisée pour un cluster simple ou local. NetworkTopologyStrategy est pour les déploiements multi-datacenter.",
+                category: "cql"
+            },
+            {
+                question: "Combien de colonnes maximum peut contenir une ligne dans Cassandra?",
+                options: [
+                    "1000",
+                    "1 million",
+                    "2 milliards",
+                    "Illimité"
+                ],
+                correct: 2,
+                explanation: "Une ligne peut contenir jusqu'à 2 milliards de colonnes dans Cassandra.",
+                category: "structure"
+            },
+            {
+                question: "Quelle est la taille maximale d'une valeur de colonne?",
+                options: [
+                    "1 Mo",
+                    "100 Mo",
+                    "2 Go",
+                    "Illimitée"
+                ],
+                correct: 2,
+                explanation: "La valeur d'une colonne peut atteindre un maximum de 2 Go (mais ce n'est pas recommandé pour les performances).",
+                category: "structure"
+            },
+            {
+                question: "Quel outil de Cassandra est similaire à BigTable de Google?",
+                options: [
+                    "Redis",
+                    "HBase",
+                    "MongoDB",
+                    "Neo4j"
+                ],
+                correct: 1,
+                explanation: "HBase est l'implémentation Open Source de BigTable de Google, utilisé pour l'indexation web, Google Earth, Google Analytics, etc.",
+                category: "concept"
+            },
+            {
+                question: "D'où vient le projet Cassandra?",
+                options: [
+                    "Google",
+                    "Amazon",
+                    "Facebook (fondation Apache)",
+                    "Microsoft"
+                ],
+                correct: 2,
+                explanation: "Cassandra est un projet né chez Facebook, maintenant maintenu par la fondation Apache. Il respecte l'architecture distribuée de Dynamo d'Amazon.",
+                category: "concept"
+            },
+            {
+                question: "Pour quel cas d'usage les bases orientées-colonnes sont-elles idéales?",
+                options: [
+                    "Transactions bancaires complexes",
+                    "Analyse de grands volumes de données (OLAP)",
+                    "Stockage de documents JSON",
+                    "Graphes de relations"
+                ],
+                correct: 1,
+                explanation: "Les bases orientées-colonnes sont idéales pour l'analyse de données (OLAP), business intelligence, et Big Data où l'on interroge souvent peu de colonnes.",
+                category: "concept"
+            },
+            {
+                question: "Quels sont les cas d'utilisation typiques de Cassandra?",
+                options: [
+                    "Petites applications locales",
+                    "Réseaux sociaux, IoT, logs, recommandations, Big Data",
+                    "Jeux vidéo uniquement",
+                    "Applications bureautiques"
+                ],
+                correct: 1,
+                explanation: "Cassandra est utilisé pour les réseaux sociaux, IoT (capteurs), logs et événements, systèmes de recommandation, et Big Data en temps réel.",
+                category: "concept"
+            }
+        ];
+
+        // Command Exercises Data
+        const commandExercises = [
+            {
+                task: "Créer un Keyspace nommé <span class='highlight'>ecole</span> avec SimpleStrategy et replication_factor = 1",
+                hint: "Utilisez CREATE KEYSPACE avec REPLICATION",
+                solution: `CREATE KEYSPACE ecole WITH REPLICATION = {'class': 'SimpleStrategy', 'replication_factor': 1};`,
+                category: "keyspace"
+            },
+            {
+                task: "Se positionner dans le Keyspace <span class='highlight'>ecole</span>",
+                hint: "Utilisez la commande USE",
+                solution: "USE ecole;",
+                category: "keyspace"
+            },
+            {
+                task: "Créer une table <span class='highlight'>etudiant</span> avec: id (UUID, clé primaire), nom (text), filiere (text)",
+                hint: "Utilisez CREATE TABLE avec PRIMARY KEY",
+                solution: `CREATE TABLE etudiant (
+    id UUID PRIMARY KEY,
+    nom text,
+    filiere text
+);`,
+                category: "table"
+            },
+            {
+                task: "Insérer un étudiant: nom='Nadia', filiere='Info' (générer UUID automatiquement)",
+                hint: "Utilisez INSERT INTO avec uuid() pour générer l'ID",
+                solution: `INSERT INTO etudiant (id, nom, filiere) VALUES (uuid(), 'Nadia', 'Info');`,
+                category: "crud"
+            },
+            {
+                task: "Afficher tous les étudiants",
+                hint: "Utilisez SELECT * FROM",
+                solution: "SELECT * FROM etudiant;",
+                category: "crud"
+            },
+            {
+                task: "Afficher seulement le nom et la filière des étudiants",
+                hint: "Spécifiez les colonnes dans SELECT",
+                solution: "SELECT nom, filiere FROM etudiant;",
+                category: "crud"
+            },
+            {
+                task: "Ajouter une colonne <span class='highlight'>age</span> de type int à la table etudiant",
+                hint: "Utilisez ALTER TABLE ... ADD",
+                solution: "ALTER TABLE etudiant ADD age int;",
+                category: "table"
+            },
+            {
+                task: "Supprimer la colonne <span class='highlight'>age</span> de la table etudiant",
+                hint: "Utilisez ALTER TABLE ... DROP",
+                solution: "ALTER TABLE etudiant DROP age;",
+                category: "table"
+            },
+            {
+                task: "Créer une table <span class='highlight'>livre</span> avec: isbn (varchar, clé primaire), titre (varchar)",
+                hint: "CREATE TABLE avec PRIMARY KEY",
+                solution: `CREATE TABLE livre (
+    isbn varchar PRIMARY KEY,
+    titre varchar
+);`,
+                category: "table"
+            },
+            {
+                task: "Insérer un livre: isbn='12548-5698', titre='Le joueur d échec'",
+                hint: "INSERT INTO avec les valeurs spécifiées",
+                solution: `INSERT INTO livre (isbn, titre) VALUES ('12548-5698', 'Le joueur d échec');`,
+                category: "crud"
+            },
+            {
+                task: "Ajouter une colonne <span class='highlight'>auteur</span> (varchar) à la table livre",
+                hint: "ALTER TABLE ... ADD",
+                solution: "ALTER TABLE livre ADD auteur varchar;",
+                category: "table"
+            },
+            {
+                task: "Mettre à jour le titre du livre avec isbn='12548-5698' en 'Le rouge et le noir'",
+                hint: "UPDATE ... SET ... WHERE",
+                solution: `UPDATE livre SET titre = 'Le rouge et le noir' WHERE isbn = '12548-5698';`,
+                category: "crud"
+            },
+            {
+                task: "Supprimer le livre avec isbn='12548-5698'",
+                hint: "DELETE FROM ... WHERE",
+                solution: `DELETE FROM livre WHERE isbn = '12548-5698';`,
+                category: "crud"
+            },
+            {
+                task: "Supprimer la table <span class='highlight'>livre</span>",
+                hint: "DROP TABLE ou DROP COLUMNFAMILY",
+                solution: "DROP TABLE livre;",
+                category: "table"
+            },
+            {
+                task: "Supprimer le Keyspace <span class='highlight'>ecole</span>",
+                hint: "DROP KEYSPACE",
+                solution: "DROP KEYSPACE ecole;",
+                category: "keyspace"
+            },
+            {
+                task: "Créer une table <span class='highlight'>produit</span> avec: id (int), nom (text), prix (decimal), PRIMARY KEY sur id",
+                hint: "CREATE TABLE avec les types appropriés",
+                solution: `CREATE TABLE produit (
+    id int PRIMARY KEY,
+    nom text,
+    prix decimal
+);`,
+                category: "table"
+            },
+            {
+                task: "Insérer un produit: id=1, nom='Laptop', prix=999.99",
+                hint: "INSERT INTO avec des valeurs numériques",
+                solution: `INSERT INTO produit (id, nom, prix) VALUES (1, 'Laptop', 999.99);`,
+                category: "crud"
+            },
+            {
+                task: "Afficher la liste des Keyspaces disponibles",
+                hint: "Utilisez DESCRIBE KEYSPACES",
+                solution: "DESCRIBE KEYSPACES;",
+                category: "keyspace"
+            },
+            {
+                task: "Afficher la structure de la table <span class='highlight'>etudiant</span>",
+                hint: "Utilisez DESCRIBE TABLE",
+                solution: "DESCRIBE TABLE etudiant;",
+                category: "table"
+            },
+            {
+                task: "Créer un Keyspace <span class='highlight'>shop</span> avec replication_factor = 3",
+                hint: "CREATE KEYSPACE avec replication_factor: 3",
+                solution: `CREATE KEYSPACE shop WITH REPLICATION = {'class': 'SimpleStrategy', 'replication_factor': 3};`,
+                category: "keyspace"
+            }
+        ];
+
+        // Cheatsheet Data
+        const cheatsheetData = [
+            {
+                title: "🗄️ Keyspace (Base de données)",
+                code: `-- Créer
+CREATE KEYSPACE nom WITH REPLICATION = {
+  'class': 'SimpleStrategy',
+  'replication_factor': 1
+};
+
+-- Utiliser
+USE nom;
+
+-- Supprimer
+DROP KEYSPACE nom;
+
+-- Lister
+DESCRIBE KEYSPACES;`,
+                desc: "Équivalent d'une base de données"
+            },
+            {
+                title: "📊 Tables (Column Family)",
+                code: `-- Créer
+CREATE TABLE nom (
+  id UUID PRIMARY KEY,
+  col1 text,
+  col2 int
+);
+
+-- Supprimer
+DROP TABLE nom;
+
+-- Structure
+DESCRIBE TABLE nom;`,
+                desc: "Regroupement logique de lignes"
+            },
+            {
+                title: "➕ Ajouter/Supprimer Colonnes",
+                code: `-- Ajouter colonne
+ALTER TABLE nom ADD colonne type;
+
+-- Supprimer colonne
+ALTER TABLE nom DROP colonne;`,
+                desc: "Modifier la structure d'une table"
+            },
+            {
+                title: "📝 INSERT - Insérer",
+                code: `INSERT INTO table (col1, col2, ...)
+VALUES (val1, val2, ...);
+
+-- Avec UUID auto
+INSERT INTO table (id, nom)
+VALUES (uuid(), 'valeur');`,
+                desc: "La clé primaire est obligatoire"
+            },
+            {
+                title: "🔍 SELECT - Lire",
+                code: `-- Toutes les colonnes
+SELECT * FROM table;
+
+-- Colonnes spécifiques
+SELECT col1, col2 FROM table;
+
+-- Avec condition
+SELECT * FROM table WHERE key = val;`,
+                desc: "Requêtes de lecture"
+            },
+            {
+                title: "✏️ UPDATE - Modifier",
+                code: `UPDATE table
+SET colonne = 'nouvelle_valeur'
+WHERE cle_primaire = 'valeur';`,
+                desc: "Mettre à jour des lignes"
+            },
+            {
+                title: "🗑️ DELETE - Supprimer",
+                code: `-- Supprimer ligne(s)
+DELETE FROM table WHERE cle = valeur;
+
+-- Supprimer colonne d'une ligne
+DELETE colonne FROM table WHERE cle = val;`,
+                desc: "Supprimer des données"
+            },
+            {
+                title: "🔑 Types de données courants",
+                code: `UUID      -- Identifiant unique
+TEXT      -- Chaîne de caractères
+VARCHAR   -- Chaîne (alias de text)
+INT       -- Entier
+BIGINT    -- Grand entier
+DECIMAL   -- Nombre décimal
+BOOLEAN   -- true/false
+TIMESTAMP -- Date et heure`,
+                desc: "Types CQL fréquemment utilisés"
+            },
+            {
+                title: "⚡ Fonctions utiles",
+                code: `uuid()      -- Génère un UUID
+now()       -- Timestamp actuel
+toDate()    -- Convertir en date
+toTimestamp() -- Convertir en timestamp`,
+                desc: "Fonctions CQL intégrées"
+            },
+            {
+                title: "🏗️ Structure Cassandra",
+                code: `Keyspace    → Base de données
+Table       → Column Family
+Row Key     → Identifiant unique ligne
+Colonne     → Nom + Valeur + Timestamp
+Partition   → Lignes sur même nœud`,
+                desc: "Hiérarchie des concepts"
+            },
+            {
+                title: "✅ Avantages",
+                code: `✓ Scalabilité horizontale
+✓ Lecture/écriture très rapide
+✓ Tolérance aux pannes
+✓ Idéal pour gros volumes
+✓ Compression efficace`,
+                desc: "Points forts de Cassandra"
+            },
+            {
+                title: "❌ Inconvénients",
+                code: `✗ Pas de jointures
+✗ Modélisation complexe
+✗ Requêtes limitées
+✗ Transactions complexes difficiles
+✗ Insertions plus coûteuses`,
+                desc: "Limitations à connaître"
+            }
+        ];
+
+        // State
+        let score = 0;
+        let answered = 0;
+        const totalQuestions = theoryQuestions.length + commandExercises.length;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('total').textContent = totalQuestions;
+            renderTheoryQuestions();
+            renderCommandExercises();
+            renderCheatsheet();
+        });
+
+        // Tab switching
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Render theory questions
+        function renderTheoryQuestions() {
+            const container = document.getElementById('theoryQuestions');
+            container.innerHTML = theoryQuestions.map((q, i) => `
+                <div class="card" id="theory-${i}">
+                    <div class="card-header">
+                        <span class="question-number">Question ${i + 1}</span>
+                        <span class="category-badge ${q.category}">${q.category}</span>
+                    </div>
+                    <p class="question-text">${q.question}</p>
+                    <div class="options">
+                        ${q.options.map((opt, j) => `
+                            <div class="option" onclick="selectOption(${i}, ${j})">
+                                <span class="option-letter">${String.fromCharCode(65 + j)}</span>
+                                <span>${opt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="explanation" id="explanation-${i}">
+                        <div class="explanation-title">💡 Explication</div>
+                        <p>${q.explanation}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Handle option selection
+        function selectOption(questionIndex, optionIndex) {
+            const card = document.getElementById(`theory-${questionIndex}`);
+            const options = card.querySelectorAll('.option');
+            const explanation = document.getElementById(`explanation-${questionIndex}`);
+            
+            if (card.dataset.answered) return;
+            card.dataset.answered = true;
+
+            const correct = theoryQuestions[questionIndex].correct;
+            
+            options.forEach((opt, i) => {
+                opt.style.pointerEvents = 'none';
+                if (i === correct) {
+                    opt.classList.add('correct');
+                } else if (i === optionIndex && i !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            if (optionIndex === correct) {
+                score++;
+                document.getElementById('score').textContent = score;
+            }
+
+            answered++;
+            document.getElementById('answered').textContent = answered;
+            updateProgress();
+            
+            explanation.classList.add('show');
+        }
+
+        // Render command exercises
+        function renderCommandExercises() {
+            const container = document.getElementById('commandExercises');
+            container.innerHTML = commandExercises.map((ex, i) => `
+                <div class="command-card" id="command-${i}">
+                    <div class="card-header">
+                        <span class="question-number">Exercice ${i + 1}</span>
+                        <span class="category-badge cql">${ex.category}</span>
+                    </div>
+                    <p class="command-task">${ex.task}</p>
+                    <textarea class="code-input" id="input-${i}" placeholder="cqlsh> Écris ta commande CQL ici..."></textarea>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="checkCommand(${i})">Vérifier</button>
+                        <button class="btn btn-secondary" onclick="showHint(${i})">💡 Indice</button>
+                        <button class="btn btn-secondary" onclick="showSolution(${i})">Voir Solution</button>
+                    </div>
+                    <div class="solution-box" id="hint-${i}">
+                        <p style="color: var(--warning)">💡 ${ex.hint}</p>
+                    </div>
+                    <div class="solution-box" id="solution-${i}">
+                        <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">✅ Solution:</p>
+                        <pre>${ex.solution}</pre>
+                    </div>
+                    <div id="result-${i}"></div>
+                </div>
+            `).join('');
+        }
+
+        function showHint(index) {
+            document.getElementById(`hint-${index}`).classList.toggle('show');
+        }
+
+        function showSolution(index) {
+            const solutionBox = document.getElementById(`solution-${index}`);
+            const card = document.getElementById(`command-${index}`);
+            
+            solutionBox.classList.add('show');
+            
+            if (!card.dataset.answered) {
+                card.dataset.answered = true;
+                answered++;
+                document.getElementById('answered').textContent = answered;
+                updateProgress();
+            }
+        }
+
+        function checkCommand(index) {
+            const input = document.getElementById(`input-${index}`).value.trim();
+            const solution = commandExercises[index].solution;
+            const resultDiv = document.getElementById(`result-${index}`);
+            const card = document.getElementById(`command-${index}`);
+
+            const normalizeCmd = (cmd) => cmd.toLowerCase()
+                .replace(/\s+/g, ' ')
+                .replace(/['"]/g, "'")
+                .replace(/;\s*$/, '')
+                .trim();
+
+            const normalizedInput = normalizeCmd(input);
+            const normalizedSolution = normalizeCmd(solution);
+
+            const isCorrect = normalizedInput === normalizedSolution || 
+                             checkCQLSimilarity(normalizedInput, normalizedSolution);
+
+            if (isCorrect) {
+                resultDiv.innerHTML = '<div class="result-badge success">✅ Correct! Excellente commande CQL!</div>';
+                if (!card.dataset.scored) {
+                    card.dataset.scored = true;
+                    score++;
+                    document.getElementById('score').textContent = score;
+                }
+            } else {
+                resultDiv.innerHTML = '<div class="result-badge error">❌ Pas tout à fait. Vérifie ta syntaxe CQL.</div>';
+            }
+
+            if (!card.dataset.answered) {
+                card.dataset.answered = true;
+                answered++;
+                document.getElementById('answered').textContent = answered;
+                updateProgress();
+            }
+        }
+
+        function checkCQLSimilarity(input, solution) {
+            // Extract main keywords
+            const keywords = ['create', 'keyspace', 'table', 'insert', 'into', 'select', 'from', 
+                            'update', 'set', 'where', 'delete', 'drop', 'alter', 'add', 'use', 'describe'];
+            
+            const inputWords = input.split(/\s+/);
+            const solutionWords = solution.split(/\s+/);
+            
+            // Check if main command matches
+            if (inputWords[0] !== solutionWords[0]) return false;
+            
+            // Check if key structure is similar
+            let matchCount = 0;
+            keywords.forEach(kw => {
+                if (solution.includes(kw) && input.includes(kw)) matchCount++;
+            });
+
+            const requiredKeywords = keywords.filter(kw => solution.includes(kw));
+            return matchCount >= requiredKeywords.length * 0.8;
+        }
+
+        function updateProgress() {
+            const progress = (answered / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function renderCheatsheet() {
+            const container = document.getElementById('cheatsheetGrid');
+            container.innerHTML = cheatsheetData.map(item => `
+                <div class="cheat-card">
+                    <div class="cheat-title">${item.title}</div>
+                    <div class="cheat-code">${item.code}</div>
+                    <p class="cheat-desc">${item.desc}</p>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
+
