@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📝 Examen Virtualisation & Cloud - Réponses Modèles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #faf9f7;
+            --bg-card: #ffffff;
+            --accent: #1e40af;
+            --accent-light: #3b82f6;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --success: #059669;
+            --border: #e5e7eb;
+            --highlight: #fef3c7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Crimson Pro', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 18px;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 2rem;
+        }
+
+        .school-name {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .exam-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .warning-box {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-left: 4px solid #ef4444;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .warning-box strong { color: #dc2626; }
+
+        .update-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-left: 4px solid #10b981;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .update-box strong { color: #059669; }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-header {
+            background: var(--accent);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .section-points {
+            background: rgba(255,255,255,0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .section-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            padding: 1.5rem;
+        }
+
+        .question {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .question:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .question-number {
+            background: var(--accent-light);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .question-points {
+            background: var(--highlight);
+            color: #92400e;
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            padding-left: 2.5rem;
+        }
+
+        .answer-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-left: 4px solid var(--success);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-left: 2.5rem;
+        }
+
+        .answer-label {
+            color: var(--success);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .answer-content {
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .answer-content ul {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .answer-content li {
+            margin-bottom: 0.3rem;
+        }
+
+        .answer-content strong {
+            color: var(--accent);
+        }
+
+        .answer-content code {
+            font-family: 'JetBrains Mono', monospace;
+            background: #e0e7ff;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: var(--accent);
+        }
+
+        .sub-question {
+            margin-left: 1rem;
+            margin-top: 1rem;
+        }
+
+        .sub-question-label {
+            font-weight: 600;
+            color: var(--accent-light);
+        }
+
+        .long-answer {
+            background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+        }
+
+        .tip-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            margin-left: 2.5rem;
+            font-size: 0.9rem;
+        }
+
+        .tip-box::before {
+            content: "💡 Conseil : ";
+            font-weight: 600;
+            color: var(--accent-light);
+        }
+
+        .toggle-btn {
+            background: var(--accent-light);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            margin-left: 2.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+
+        .toggle-btn:hover { background: var(--accent); }
+
+        .answer-box.hidden { display: none; }
+
+        .print-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .print-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(30, 64, 175, 0.4); }
+
+        @media print {
+            .toggle-btn, .print-btn { display: none; }
+            .answer-box.hidden { display: block; }
+            body { font-size: 12pt; }
+            .container { max-width: 100%; padding: 0; }
+        }
+
+        @media (max-width: 768px) {
+            body { font-size: 16px; }
+            .container { padding: 1rem; }
+            h1 { font-size: 1.8rem; }
+            .question-text { padding-left: 0; margin-top: 0.75rem; }
+            .answer-box, .tip-box { margin-left: 0; }
+            .toggle-btn { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="school-name">École Marocaine des Sciences de l'Ingénieur</div>
+            <h1>📝 Examen Virtualisation</h1>
+            <p>Module : Virtualisation | Filière : IIR 4 | Durée : 2H00</p>
+            <div class="exam-info">
+                <span>📅 Session Juin 2025</span>
+                <span>📊 Total : 20 points</span>
+            </div>
+        </header>
+
+        <div class="warning-box">
+            <strong>⚠️ Important :</strong> La qualité de la rédaction et de la présentation de la copie est prise en compte dans l'évaluation des réponses.
+        </div>
+
+        <div class="update-box">
+            <strong>✅ Mise à jour du 16/01/2026 :</strong> Kubernetes et Docker Compose ne font plus partie du programme de l'examen. Cette fiche couvre uniquement le contenu actuel.
+        </div>
+
+        <!-- ==================== SECTION A : VIRTUALISATION ==================== -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">A) Virtualisation</span>
+                <span class="section-points">8 points</span>
+            </div>
+            <div class="section-content">
+                
+                <!-- Question 1 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">1</span>
+                        <span class="question-points">1 point</span>
+                    </div>
+                    <p class="question-text">Quelle est la différence entre les hyperviseurs de type 1 et de type 2 ?</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <ul>
+                                <li><strong>Hyperviseur Type 1 (bare-metal)</strong> : S'installe <strong>directement sur le matériel physique</strong> sans système d'exploitation intermédiaire. Il offre de meilleures performances.</li>
+                                <li><strong>Hyperviseur Type 2 (hosted)</strong> : S'installe <strong>sur un système d'exploitation hôte</strong> existant, comme une application classique.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">2</span>
+                        <span class="question-points">1 point</span>
+                    </div>
+                    <p class="question-text">Citer deux hyperviseurs de type 1</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <ul>
+                                <li><strong>VMware ESXi</strong></li>
+                                <li><strong>Microsoft Hyper-V</strong></li>
+                            </ul>
+                            <p style="margin-top: 0.5rem; color: #6b7280; font-size: 0.9rem;">Autres réponses acceptées : Citrix XenServer, KVM, Proxmox VE</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">3</span>
+                        <span class="question-points">1 point</span>
+                    </div>
+                    <p class="question-text">Citer deux hyperviseurs de type 2</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <ul>
+                                <li><strong>Oracle VirtualBox</strong></li>
+                                <li><strong>VMware Workstation</strong></li>
+                            </ul>
+                            <p style="margin-top: 0.5rem; color: #6b7280; font-size: 0.9rem;">Autres réponses acceptées : VMware Fusion, Parallels Desktop, QEMU</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">4</span>
+                        <span class="question-points">1.5 points</span>
+                    </div>
+                    <p class="question-text">Citer 3 types de ressources qu'un hyperviseur peut réserver et allouer à une machine virtuelle.</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <ol>
+                                <li><strong>CPU</strong> (processeur / vCPU)</li>
+                                <li><strong>RAM</strong> (mémoire vive)</li>
+                                <li><strong>Stockage</strong> (disque dur virtuel)</li>
+                            </ol>
+                            <p style="margin-top: 0.5rem; color: #6b7280; font-size: 0.9rem;">Autre réponse acceptée : Réseau (interface réseau virtuelle / vNIC)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">5</span>
+                        <span class="question-points">1 point</span>
+                    </div>
+                    <p class="question-text">Quel est le rôle d'un datastore (ou banque de données) dans VMware ESXi ?</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <p>Le <strong>datastore</strong> est l'emplacement de stockage qui contient <strong>tous les fichiers des machines virtuelles</strong> :</p>
+                            <ul>
+                                <li>Fichiers de disque virtuel (<code>.vmdk</code>)</li>
+                                <li>Fichiers de configuration (<code>.vmx</code>)</li>
+                                <li>Snapshots (instantanés)</li>
+                                <li>Fichiers swap</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">6</span>
+                        <span class="question-points">2.5 points</span>
+                    </div>
+                    <p class="question-text">Une entreprise possède une infrastructure informatique composée de plusieurs serveurs physiques dédiés à différentes tâches (serveur de messagerie, serveur de base de données, serveur web, etc.). Actuellement, l'entreprise rencontre des problèmes de sous-utilisation de ses ressources, de coûts élevés de maintenance et de difficulté à gérer l'expansion de ses services.<br><br>Expliquez comment la virtualisation des serveurs pourrait résoudre ces problèmes. (maximum 8 lignes)</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box long-answer hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <p>La virtualisation résout ces problèmes de plusieurs façons :</p>
+                            <p><strong>1. Consolidation des serveurs :</strong> Plusieurs serveurs virtuels (messagerie, BDD, web) peuvent fonctionner sur moins de machines physiques, éliminant la sous-utilisation des ressources.</p>
+                            <p><strong>2. Réduction des coûts :</strong> Moins de hardware signifie moins d'achats, moins de consommation électrique, moins d'espace en datacenter et moins de maintenance.</p>
+                            <p><strong>3. Flexibilité :</strong> Créer ou redimensionner un serveur prend quelques minutes au lieu de semaines, facilitant l'expansion des services.</p>
+                            <p><strong>4. Meilleure gestion des ressources :</strong> L'hyperviseur alloue dynamiquement CPU, RAM et stockage selon les besoins réels de chaque VM.</p>
+                        </div>
+                    </div>
+                    <div class="tip-box">Mentionnez les 4 avantages demandés : consolidation, flexibilité, réduction des coûts, gestion des ressources.</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== SECTION B : CONTENEURISATION ==================== -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">B) Conteneurisation et Docker</span>
+                <span class="section-points">9 points</span>
+            </div>
+            <div class="section-content">
+                
+                <!-- Question 1 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">1</span>
+                        <span class="question-points">1 point</span>
+                    </div>
+                    <p class="question-text">Quelle est la différence entre les deux commandes docker run et docker start ?</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <ul>
+                                <li><code>docker run</code> : <strong>Crée ET démarre</strong> un nouveau conteneur à partir d'une image.</li>
+                                <li><code>docker start</code> : <strong>Démarre uniquement</strong> un conteneur existant qui a été arrêté.</li>
+                            </ul>
+                            <p style="margin-top: 0.5rem; color: #6b7280; font-size: 0.9rem;">💡 Autrement dit : <code>docker run</code> = <code>docker create</code> + <code>docker start</code></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">2</span>
+                        <span class="question-points">1 point</span>
+                    </div>
+                    <p class="question-text">Dans quel cas utilise-t-on un driver overlay, plutôt qu'un driver de type bridge ?</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <ul>
+                                <li><strong>Bridge</strong> : Utilisé pour la communication entre conteneurs sur <strong>un seul hôte Docker</strong> (réseau local).</li>
+                                <li><strong>Overlay</strong> : Utilisé pour la communication entre conteneurs répartis sur <strong>plusieurs hôtes Docker</strong> (environnement distribué/cluster).</li>
+                            </ul>
+                            <p style="margin-top: 0.5rem;"><strong>→ On utilise overlay quand on a besoin de connecter des conteneurs sur différentes machines.</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">3</span>
+                        <span class="question-points">1 point</span>
+                    </div>
+                    <p class="question-text">Quel est le rôle d'un volume dans Docker ?</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <p>Un <strong>volume Docker</strong> permet de :</p>
+                            <ul>
+                                <li><strong>Persister les données</strong> au-delà du cycle de vie du conteneur (les données survivent même si le conteneur est supprimé)</li>
+                                <li><strong>Partager des données</strong> entre plusieurs conteneurs</li>
+                                <li>Stocker les données <strong>en dehors du système de fichiers du conteneur</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">4</span>
+                        <span class="question-points">2 points</span>
+                    </div>
+                    <p class="question-text">Dans un fichier Dockerfile, donner le rôle des commandes suivantes :</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <div class="sub-question">
+                                <p><span class="sub-question-label">a. FROM :</span></p>
+                                <p>Définit l'<strong>image de base</strong> à utiliser pour construire l'image. C'est généralement la première instruction du Dockerfile.</p>
+                                <p style="color: #6b7280; font-size: 0.9rem;">Ex: <code>FROM python:3.11</code></p>
+                            </div>
+                            <div class="sub-question">
+                                <p><span class="sub-question-label">b. COPY :</span></p>
+                                <p><strong>Copie des fichiers ou répertoires</strong> depuis le contexte de build (machine locale) vers le système de fichiers de l'image.</p>
+                                <p style="color: #6b7280; font-size: 0.9rem;">Ex: <code>COPY app.py /app/</code></p>
+                            </div>
+                            <div class="sub-question">
+                                <p><span class="sub-question-label">c. RUN :</span></p>
+                                <p><strong>Exécute une commande</strong> pendant la construction (build) de l'image. Crée une nouvelle couche.</p>
+                                <p style="color: #6b7280; font-size: 0.9rem;">Ex: <code>RUN pip install flask</code></p>
+                            </div>
+                            <div class="sub-question">
+                                <p><span class="sub-question-label">d. CMD :</span></p>
+                                <p>Définit la <strong>commande par défaut</strong> à exécuter au démarrage du conteneur.</p>
+                                <p style="color: #6b7280; font-size: 0.9rem;">Ex: <code>CMD ["python", "app.py"]</code></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5 - Registry et Images -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">5</span>
+                        <span class="question-points">2 points</span>
+                    </div>
+                    <p class="question-text">Expliquez ce qu'est une image Docker et un registry Docker. Quelle est la différence entre une image et un conteneur ?</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <p><strong>Image Docker :</strong></p>
+                            <p>Template <strong>immuable en lecture seule</strong> contenant le code, les dépendances et la configuration nécessaires pour créer un conteneur.</p>
+                            
+                            <p style="margin-top: 1rem;"><strong>Registry Docker :</strong></p>
+                            <p><strong>Dépôt centralisé</strong> pour stocker et distribuer des images Docker. Docker Hub est le registry public par défaut. Il existe aussi des registries privés (Harbor, AWS ECR, Azure ACR).</p>
+                            
+                            <p style="margin-top: 1rem;"><strong>Différence Image vs Conteneur :</strong></p>
+                            <ul>
+                                <li><strong>Image</strong> = Template statique (la "recette")</li>
+                                <li><strong>Conteneur</strong> = Instance en exécution de l'image (le "gâteau")</li>
+                            </ul>
+                            <p>Une même image peut créer plusieurs conteneurs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 6 - VM vs Conteneur -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">6</span>
+                        <span class="question-points">2 points</span>
+                    </div>
+                    <p class="question-text">Quelles sont les principales différences entre une machine virtuelle et un conteneur ?</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <table style="width: 100%; border-collapse: collapse; margin-top: 0.5rem;">
+                                <tr style="background: #f3f4f6;">
+                                    <th style="padding: 0.5rem; border: 1px solid #e5e7eb; text-align: left;">Critère</th>
+                                    <th style="padding: 0.5rem; border: 1px solid #e5e7eb; text-align: left;">Machine Virtuelle</th>
+                                    <th style="padding: 0.5rem; border: 1px solid #e5e7eb; text-align: left;">Conteneur</th>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0.5rem; border: 1px solid #e5e7eb;"><strong>OS</strong></td>
+                                    <td style="padding: 0.5rem; border: 1px solid #e5e7eb;">OS complet (kernel propre)</td>
+                                    <td style="padding: 0.5rem; border: 1px solid #e5e7eb;">Partage le kernel de l'hôte</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0.5rem; border: 1px solid #e5e7eb;"><strong>Taille</strong></td>
+                                    <td style="padding: 0.5rem; border: 1px solid #e5e7eb;">Gigaoctets (Go)</td>
+                                    <td style="padding: 0.5rem; border: 1px solid #e5e7eb;">Mégaoctets (Mo)</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0.5rem; border: 1px solid #e5e7eb;"><strong>Démarrage</strong></td>
+                                    <td style="padding: 0.5rem; border: 1px solid #e5e7eb;">Minutes</td>
+                                    <td style="padding: 0.5rem; border: 1px solid #e5e7eb;">Secondes</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0.5rem; border: 1px solid #e5e7eb;"><strong>Isolation</strong></td>
+                                    <td style="padding: 0.5rem; border: 1px solid #e5e7eb;">Forte (hardware virtualisé)</td>
+                                    <td style="padding: 0.5rem; border: 1px solid #e5e7eb;">Au niveau processus</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== SECTION C : CLOUD COMPUTING ==================== -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">C) Cloud Computing</span>
+                <span class="section-points">3 points</span>
+            </div>
+            <div class="section-content">
+
+                <!-- Question 0 - Définition -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">1</span>
+                        <span class="question-points">1 point</span>
+                    </div>
+                    <p class="question-text">Qu'est-ce que le Cloud Computing ? Donnez une définition.</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <p>Le <strong>Cloud Computing</strong> (informatique en nuage) est un modèle permettant un accès réseau <strong>à la demande</strong> à un ensemble partagé de ressources informatiques configurables (serveurs, stockage, applications, services) qui peuvent être rapidement provisionnées et libérées avec un effort de gestion minimal.</p>
+                            <p style="margin-top: 0.75rem;"><strong>En résumé :</strong> Accéder à des ressources informatiques via Internet, sans les posséder physiquement, avec une facturation à l'usage.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 1 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">2</span>
+                        <span class="question-points">1 point</span>
+                    </div>
+                    <p class="question-text">Quelles sont les 5 caractéristiques essentielles du Cloud Computing selon le NIST ?</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <ol>
+                                <li><strong>Self-service à la demande</strong> : Provisioning automatique sans intervention humaine</li>
+                                <li><strong>Accès réseau large</strong> : Accessible via Internet depuis n'importe quel appareil</li>
+                                <li><strong>Pool de ressources</strong> : Ressources partagées entre plusieurs clients (multi-tenant)</li>
+                                <li><strong>Élasticité rapide</strong> : Capacité à augmenter/diminuer les ressources selon la demande</li>
+                                <li><strong>Service mesuré</strong> : Facturation à l'usage (pay-as-you-go)</li>
+                            </ol>
+                            <p style="margin-top: 0.5rem; color: #6b7280; font-size: 0.9rem;">💡 Mnémonique : <strong>SAPÉS</strong> (Self-service, Accès, Pool, Élasticité, Service mesuré)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 - Architecture -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">3</span>
+                        <span class="question-points">1.5 points</span>
+                    </div>
+                    <p class="question-text">Décrivez l'architecture du Cloud Computing et ses principales composantes.</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <p>L'architecture du Cloud Computing se compose de <strong>3 couches principales</strong> :</p>
+                            
+                            <p style="margin-top: 1rem;"><strong>1. Frontend (Côté client)</strong></p>
+                            <ul>
+                                <li>Interface utilisateur (navigateur web, application mobile, client lourd)</li>
+                                <li>Permet aux utilisateurs d'accéder aux services cloud</li>
+                            </ul>
+                            
+                            <p style="margin-top: 1rem;"><strong>2. Backend (Côté serveur / Infrastructure Cloud)</strong></p>
+                            <ul>
+                                <li><strong>Serveurs</strong> : Machines physiques et virtuelles</li>
+                                <li><strong>Stockage</strong> : Systèmes de stockage distribué</li>
+                                <li><strong>Réseau</strong> : Connectivité, load balancers, CDN</li>
+                                <li><strong>Virtualisation</strong> : Hyperviseurs pour créer les VMs</li>
+                                <li><strong>Middleware</strong> : Logiciels de gestion et orchestration</li>
+                            </ul>
+                            
+                            <p style="margin-top: 1rem;"><strong>3. Réseau (Cloud Delivery)</strong></p>
+                            <ul>
+                                <li>Internet : Connexion entre frontend et backend</li>
+                                <li>Protocoles : HTTP/HTTPS, APIs REST</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 - Modèles de service -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">4</span>
+                        <span class="question-points">1.5 points</span>
+                    </div>
+                    <p class="question-text">Expliquez les 3 modèles de service du Cloud : IaaS, PaaS, SaaS</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <p><strong>IaaS (Infrastructure as a Service)</strong></p>
+                            <p>Fournit l'infrastructure IT virtualisée : serveurs (VMs), stockage, réseau. Le client gère l'OS et les applications.</p>
+                            <p style="color: #6b7280; font-size: 0.9rem;">Ex: AWS EC2, Azure VMs, Google Compute Engine</p>
+                            
+                            <p style="margin-top: 1rem;"><strong>PaaS (Platform as a Service)</strong></p>
+                            <p>Fournit une plateforme de développement complète. Le client se concentre uniquement sur le code.</p>
+                            <p style="color: #6b7280; font-size: 0.9rem;">Ex: Heroku, Google App Engine, Azure App Service</p>
+                            
+                            <p style="margin-top: 1rem;"><strong>SaaS (Software as a Service)</strong></p>
+                            <p>Applications complètes accessibles via Internet, entièrement gérées par le fournisseur.</p>
+                            <p style="color: #6b7280; font-size: 0.9rem;">Ex: Gmail, Office 365, Salesforce, Dropbox</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5 - Modèles de déploiement -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">5</span>
+                        <span class="question-points">1 point</span>
+                    </div>
+                    <p class="question-text">Quels sont les différents modèles de déploiement du Cloud ?</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <p><strong>Cloud Public</strong></p>
+                            <p>Infrastructure partagée, appartenant à un fournisseur (AWS, Azure, GCP), accessible via Internet. Modèle multi-tenant.</p>
+                            
+                            <p style="margin-top: 1rem;"><strong>Cloud Privé</strong></p>
+                            <p>Infrastructure dédiée à une seule organisation, peut être on-premise ou hébergée. Plus de contrôle et sécurité.</p>
+                            
+                            <p style="margin-top: 1rem;"><strong>Cloud Hybride</strong></p>
+                            <p>Combinaison de cloud public et privé avec orchestration entre les deux. Flexibilité optimale.</p>
+                            
+                            <p style="margin-top: 1rem;"><strong>Cloud Communautaire</strong></p>
+                            <p>Infrastructure partagée entre plusieurs organisations ayant des intérêts communs (ex: secteur santé, gouvernement).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 6 - Avantages -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">6</span>
+                        <span class="question-points">1 point</span>
+                    </div>
+                    <p class="question-text">Quels sont les principaux avantages du Cloud Computing ?</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <ul>
+                                <li><strong>Réduction des coûts</strong> : Pas d'investissement initial (CapEx → OpEx), paiement à l'usage</li>
+                                <li><strong>Élasticité / Scalabilité</strong> : Ajuster les ressources selon la demande</li>
+                                <li><strong>Accessibilité</strong> : Accès depuis n'importe où via Internet</li>
+                                <li><strong>Haute disponibilité</strong> : Redondance et continuité de service</li>
+                                <li><strong>Maintenance simplifiée</strong> : Le fournisseur gère l'infrastructure</li>
+                                <li><strong>Déploiement rapide</strong> : Provisioning en quelques minutes</li>
+                                <li><strong>Mises à jour automatiques</strong> : Toujours la dernière version</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 7 - Principaux fournisseurs -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">7</span>
+                        <span class="question-points">0.5 point</span>
+                    </div>
+                    <p class="question-text">Citez les 3 principaux fournisseurs de Cloud public.</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <ol>
+                                <li><strong>Amazon Web Services (AWS)</strong> — Leader du marché (~32%)</li>
+                                <li><strong>Microsoft Azure</strong> — 2ème position (~22%)</li>
+                                <li><strong>Google Cloud Platform (GCP)</strong> — 3ème position (~10%)</li>
+                            </ol>
+                            <p style="margin-top: 0.5rem; color: #6b7280; font-size: 0.9rem;">Autres : IBM Cloud, Oracle Cloud, Alibaba Cloud</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 8 - Responsabilité partagée -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">8</span>
+                        <span class="question-points">1 point</span>
+                    </div>
+                    <p class="question-text">Expliquez le modèle de responsabilité partagée dans le Cloud.</p>
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse</button>
+                    <div class="answer-box hidden">
+                        <div class="answer-label">✓ Réponse modèle</div>
+                        <div class="answer-content">
+                            <p>Le modèle de <strong>responsabilité partagée</strong> définit la répartition des responsabilités de sécurité entre le fournisseur cloud et le client :</p>
+                            
+                            <p style="margin-top: 1rem;"><strong>Le fournisseur (Provider) est responsable de :</strong></p>
+                            <ul>
+                                <li>Sécurité physique des datacenters</li>
+                                <li>Infrastructure réseau</li>
+                                <li>Hyperviseurs et virtualisation</li>
+                                <li>= Sécurité <strong>DU</strong> cloud</li>
+                            </ul>
+                            
+                            <p style="margin-top: 1rem;"><strong>Le client est responsable de :</strong></p>
+                            <ul>
+                                <li>Ses données et leur chiffrement</li>
+                                <li>Gestion des accès et identités</li>
+                                <li>Configuration de sécurité</li>
+                                <li>Applications déployées</li>
+                                <li>= Sécurité <strong>DANS</strong> le cloud</li>
+                            </ul>
+                            <p style="margin-top: 0.75rem; color: #6b7280; font-size: 0.9rem;">💡 La répartition varie selon le modèle : IaaS (client gère plus) → PaaS → SaaS (provider gère plus)</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <button class="print-btn" onclick="window.print()">🖨️ Imprimer</button>
+    </div>
+
+    <script>
+        function toggleAnswer(btn) {
+            const answerBox = btn.nextElementSibling;
+            answerBox.classList.toggle('hidden');
+            btn.textContent = answerBox.classList.contains('hidden') ? 'Voir la réponse' : 'Masquer la réponse';
+        }
+
+        // Afficher/Masquer toutes les réponses
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'a' && e.ctrlKey) {
+                e.preventDefault();
+                const allAnswers = document.querySelectorAll('.answer-box');
+                const allButtons = document.querySelectorAll('.toggle-btn');
+                const firstHidden = allAnswers[0].classList.contains('hidden');
+                
+                allAnswers.forEach(a => {
+                    if (firstHidden) a.classList.remove('hidden');
+                    else a.classList.add('hidden');
+                });
+                
+                allButtons.forEach(b => {
+                    b.textContent = firstHidden ? 'Masquer la réponse' : 'Voir la réponse';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -3,1345 +3,1501 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NoSQL Exam Prep - Tout en Un 🎯</title>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Mémorisation - Virtualisation & Cloud 🧠</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0a0a0f;
-            --bg-secondary: #12121a;
-            --bg-card: #1a1a24;
-            --mongo-color: #00ed64;
-            --redis-color: #dc382d;
-            --cassandra-color: #1eb5eb;
-            --text-primary: #f0f0f5;
-            --text-secondary: #8888a0;
+            --bg-primary: #0f0f1a;
+            --bg-secondary: #16162a;
+            --bg-card: #1e1e38;
+            --virt-color: #a855f7;
+            --docker-color: #0ea5e9;
+            --cloud-color: #f97316;
+            --accent: #22d3ee;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
             --success: #22c55e;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --code-bg: #08080c;
-            --border: #2a2a3a;
+            --border: #334155;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Outfit', sans-serif;
             background: var(--bg-primary);
             color: var(--text-primary);
             min-height: 100vh;
             background-image: 
-                radial-gradient(ellipse at 20% 0%, rgba(0, 237, 100, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 0%, rgba(220, 56, 45, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 100%, rgba(30, 181, 235, 0.06) 0%, transparent 50%);
+                radial-gradient(ellipse at 0% 0%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 100% 100%, rgba(14, 165, 233, 0.1) 0%, transparent 50%);
         }
 
-        .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
 
-        header { text-align: center; padding: 2rem 0; }
+        header { text-align: center; padding: 2rem 0 1rem; }
 
         h1 {
-            font-size: 3rem;
+            font-size: 2.5rem;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--mongo-color), var(--redis-color), var(--cassandra-color));
+            background: linear-gradient(135deg, var(--virt-color), var(--docker-color), var(--cloud-color));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            letter-spacing: -1px;
         }
 
-        .subtitle { color: var(--text-secondary); font-size: 1.1rem; margin-top: 0.5rem; }
+        .subtitle { color: var(--text-secondary); font-size: 1rem; margin-top: 0.5rem; }
 
-        /* Tech Selector */
-        .tech-selector {
+        /* Navigation Méthodes */
+        .method-nav {
             display: flex;
             justify-content: center;
-            gap: 1rem;
-            margin: 2rem 0;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
             flex-wrap: wrap;
         }
 
-        .tech-btn {
-            padding: 1rem 2rem;
+        .method-btn {
+            padding: 0.9rem 1.5rem;
             border: 2px solid var(--border);
             background: var(--bg-card);
             color: var(--text-primary);
             border-radius: 12px;
             cursor: pointer;
-            font-family: 'Poppins', sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
-        .tech-btn:hover { transform: translateY(-3px); }
-        .tech-btn.mongo.active { border-color: var(--mongo-color); background: rgba(0, 237, 100, 0.1); color: var(--mongo-color); }
-        .tech-btn.redis.active { border-color: var(--redis-color); background: rgba(220, 56, 45, 0.1); color: var(--redis-color); }
-        .tech-btn.cassandra.active { border-color: var(--cassandra-color); background: rgba(30, 181, 235, 0.1); color: var(--cassandra-color); }
+        .method-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .method-btn.active { 
+            background: linear-gradient(135deg, var(--virt-color), var(--docker-color));
+            border-color: transparent;
+            color: white;
+        }
 
-        .tech-icon { font-size: 1.5rem; }
-
-        /* Stats */
-        .stats-bar {
+        /* Topic Filter */
+        .topic-filter {
             display: flex;
             justify-content: center;
-            gap: 1.5rem;
-            margin: 1.5rem 0;
-            flex-wrap: wrap;
-        }
-
-        .stat {
-            background: var(--bg-card);
-            padding: 0.75rem 1.5rem;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            text-align: center;
-        }
-
-        .stat-value { font-size: 1.5rem; font-weight: 700; color: var(--mongo-color); }
-        .stat-label { color: var(--text-secondary); font-size: 0.8rem; text-transform: uppercase; }
-
-        .progress-container {
-            background: var(--bg-secondary);
-            border-radius: 10px;
-            height: 6px;
-            margin: 1rem 0;
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, var(--mongo-color), var(--redis-color), var(--cassandra-color));
-            border-radius: 10px;
-            transition: width 0.5s ease;
-        }
-
-        /* Tabs */
-        .tabs {
-            display: flex;
             gap: 0.5rem;
-            margin-bottom: 1.5rem;
-            background: var(--bg-secondary);
-            padding: 0.4rem;
-            border-radius: 12px;
-            justify-content: center;
+            margin-bottom: 2rem;
         }
 
-        .tab {
-            padding: 0.75rem 1.5rem;
-            border: none;
+        .topic-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
             background: transparent;
             color: var(--text-secondary);
+            border-radius: 20px;
             cursor: pointer;
-            border-radius: 10px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            transition: all 0.2s;
         }
 
-        .tab:hover { color: var(--text-primary); background: var(--bg-card); }
-        .tab.active { background: var(--mongo-color); color: var(--bg-primary); font-weight: 600; }
+        .topic-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+        .topic-btn.active.virt { background: var(--virt-color); color: white; border-color: var(--virt-color); }
+        .topic-btn.active.docker { background: var(--docker-color); color: white; border-color: var(--docker-color); }
+        .topic-btn.active.cloud { background: var(--cloud-color); color: white; border-color: var(--cloud-color); }
+        .topic-btn.active.all { background: var(--accent); color: var(--bg-primary); border-color: var(--accent); }
 
         .section { display: none; animation: fadeIn 0.4s ease; }
         .section.active { display: block; }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Cards */
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.25rem;
-            margin-bottom: 1.25rem;
-            transition: all 0.3s ease;
-        }
-
-        .card:hover { border-color: var(--mongo-color); box-shadow: 0 0 25px rgba(0, 237, 100, 0.1); }
-
-        .card-header {
+        /* ============ FLASHCARDS ============ */
+        .flashcard-container {
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
-            margin-bottom: 0.75rem;
+            gap: 1.5rem;
         }
 
-        .question-number {
-            background: var(--mongo-color);
-            color: var(--bg-primary);
-            padding: 0.25rem 0.7rem;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            font-weight: 600;
+        .flashcard-wrapper {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 550px;
+            height: 320px;
         }
 
-        .tech-badge {
-            padding: 0.25rem 0.6rem;
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .flashcard.flipped { transform: rotateY(180deg); }
+
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .flashcard-front {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border: 2px solid var(--border);
+        }
+
+        .flashcard-back {
+            background: linear-gradient(145deg, #1a1a40, #252560);
+            border: 2px solid var(--virt-color);
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.3rem 0.8rem;
             border-radius: 15px;
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             font-weight: 600;
             text-transform: uppercase;
         }
 
-        .tech-badge.mongo { background: rgba(0, 237, 100, 0.2); color: var(--mongo-color); }
-        .tech-badge.redis { background: rgba(220, 56, 45, 0.2); color: var(--redis-color); }
-        .tech-badge.cassandra { background: rgba(30, 181, 235, 0.2); color: var(--cassandra-color); }
+        .flashcard-category.virt { background: rgba(168, 85, 247, 0.2); color: var(--virt-color); }
+        .flashcard-category.docker { background: rgba(14, 165, 233, 0.2); color: var(--docker-color); }
+        .flashcard-category.cloud { background: rgba(249, 115, 22, 0.2); color: var(--cloud-color); }
 
-        .question-text { font-size: 1.05rem; line-height: 1.6; margin-bottom: 1rem; }
-
-        .options { display: flex; flex-direction: column; gap: 0.6rem; }
-
-        .option {
-            padding: 0.9rem 1rem;
-            background: var(--bg-secondary);
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            font-size: 0.95rem;
+        .flashcard-question {
+            font-size: 1.4rem;
+            font-weight: 600;
+            line-height: 1.5;
         }
 
-        .option:hover { border-color: var(--mongo-color); background: rgba(0, 237, 100, 0.05); }
-        .option.correct { border-color: var(--success); background: rgba(34, 197, 94, 0.15); }
-        .option.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.15); }
+        .flashcard-hint {
+            position: absolute;
+            bottom: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
 
-        .option-letter {
-            width: 26px;
-            height: 26px;
+        .flashcard-answer {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-primary);
+        }
+
+        .flashcard-answer strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .flashcard-nav {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-btn {
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
-            background: var(--border);
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 600;
-            font-size: 0.8rem;
-            flex-shrink: 0;
         }
 
-        .option.correct .option-letter { background: var(--success); color: white; }
-        .option.wrong .option-letter { background: var(--danger); color: white; }
+        .nav-btn:hover { border-color: var(--accent); transform: scale(1.1); }
 
-        .explanation {
-            margin-top: 1rem;
-            padding: 1rem;
-            background: var(--code-bg);
-            border-radius: 10px;
-            border-left: 3px solid var(--mongo-color);
-            display: none;
-            font-size: 0.9rem;
+        .card-counter {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            min-width: 80px;
+            text-align: center;
         }
 
-        .explanation.show { display: block; animation: fadeIn 0.3s ease; }
-        .explanation-title { color: var(--mongo-color); font-weight: 600; margin-bottom: 0.4rem; }
+        .card-counter span { color: var(--accent); font-weight: 600; }
 
-        /* Command Section */
-        .command-task {
-            font-size: 1.05rem;
-            margin-bottom: 1rem;
-            padding-left: 1rem;
-            border-left: 3px solid var(--mongo-color);
-        }
-
-        .code-input {
-            width: 100%;
-            background: var(--code-bg);
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            padding: 0.9rem;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.9rem;
-            color: var(--text-primary);
-            resize: vertical;
-            min-height: 70px;
-            margin: 0.75rem 0;
-        }
-
-        .code-input:focus { outline: none; border-color: var(--mongo-color); }
-
-        .btn-group { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-
-        .btn {
-            padding: 0.6rem 1.2rem;
-            border: none;
-            border-radius: 8px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .btn-primary { background: var(--mongo-color); color: var(--bg-primary); }
-        .btn-primary:hover { transform: translateY(-2px); }
-        .btn-secondary { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border); }
-        .btn-secondary:hover { border-color: var(--mongo-color); }
-
-        .solution-box {
-            margin-top: 0.75rem;
-            padding: 0.9rem;
-            background: var(--code-bg);
-            border-radius: 10px;
-            display: none;
-        }
-
-        .solution-box.show { display: block; animation: fadeIn 0.3s ease; }
-
-        .solution-box pre {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            color: var(--mongo-color);
-            white-space: pre-wrap;
-        }
-
-        .result-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            padding: 0.4rem 0.8rem;
-            border-radius: 8px;
-            font-weight: 600;
-            margin-top: 0.75rem;
-            font-size: 0.85rem;
-        }
-
-        .result-badge.success { background: rgba(34, 197, 94, 0.15); color: var(--success); }
-        .result-badge.error { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
-
-        /* Cheatsheet */
-        .cheatsheet-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.25rem;
-        }
-
-        .cheat-card {
+        /* ============ TEXTE À TROUS ============ */
+        .fill-blank-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.25rem;
-            transition: all 0.3s ease;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            transition: all 0.3s;
         }
 
-        .cheat-card:hover { border-color: var(--mongo-color); transform: translateY(-3px); }
+        .fill-blank-card:hover { border-color: var(--docker-color); }
 
-        .cheat-title {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--mongo-color);
-            margin-bottom: 0.75rem;
+        .fill-blank-header {
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            gap: 0.5rem;
-        }
-
-        .cheat-code {
-            background: var(--code-bg);
-            padding: 0.9rem;
-            border-radius: 8px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--text-primary);
-            overflow-x: auto;
-        }
-
-        .cheat-desc { color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.6rem; }
-
-        .highlight { color: var(--mongo-color); font-weight: 600; }
-
-        code {
-            font-family: 'JetBrains Mono', monospace;
-            background: var(--code-bg);
-            padding: 0.15rem 0.4rem;
-            border-radius: 4px;
-            font-size: 0.85em;
-        }
-
-        /* Filter buttons */
-        .filter-bar {
-            display: flex;
-            gap: 0.5rem;
             margin-bottom: 1rem;
-            flex-wrap: wrap;
         }
 
-        .filter-btn {
-            padding: 0.5rem 1rem;
-            border: 1px solid var(--border);
-            background: var(--bg-secondary);
-            color: var(--text-secondary);
-            border-radius: 20px;
-            cursor: pointer;
+        .fill-blank-num {
+            background: var(--docker-color);
+            color: white;
+            padding: 0.25rem 0.7rem;
+            border-radius: 10px;
             font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .fill-blank-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            margin-bottom: 1rem;
+        }
+
+        .blank-input {
+            display: inline-block;
+            min-width: 150px;
+            padding: 0.4rem 0.8rem;
+            background: var(--bg-secondary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            color: var(--accent);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.95rem;
+            text-align: center;
             transition: all 0.2s;
         }
 
-        .filter-btn:hover, .filter-btn.active {
-            background: var(--mongo-color);
-            color: var(--bg-primary);
-            border-color: var(--mongo-color);
+        .blank-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            border-style: solid;
+        }
+
+        .blank-input.correct {
+            border-color: var(--success);
+            background: rgba(34, 197, 94, 0.1);
+            border-style: solid;
+        }
+
+        .blank-input.wrong {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+            border-style: solid;
+        }
+
+        .fill-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .check-btn, .reveal-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .check-btn { background: var(--docker-color); color: white; }
+        .check-btn:hover { transform: translateY(-2px); }
+        .reveal-btn { background: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border); }
+        .reveal-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+
+        .answer-reveal {
+            margin-top: 0.75rem;
+            padding: 0.75rem;
+            background: rgba(34, 211, 238, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent);
+            display: none;
+        }
+
+        .answer-reveal.show { display: block; animation: fadeIn 0.3s; }
+
+        /* ============ ASSOCIATIONS ============ */
+        .match-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .match-column h3 {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .match-item {
+            padding: 1rem 1.25rem;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .match-item:hover { border-color: var(--accent); transform: translateX(5px); }
+        .match-item.selected { border-color: var(--virt-color); background: rgba(168, 85, 247, 0.1); }
+        .match-item.matched { 
+            border-color: var(--success); 
+            background: rgba(34, 197, 94, 0.1);
+            pointer-events: none;
+        }
+        .match-item.wrong { 
+            border-color: #ef4444; 
+            background: rgba(239, 68, 68, 0.1);
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .match-score {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .match-score span { color: var(--success); font-weight: 600; }
+
+        .reset-btn {
+            display: block;
+            margin: 1.5rem auto;
+            padding: 0.75rem 2rem;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            color: var(--text-primary);
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .reset-btn:hover { border-color: var(--accent); }
+
+        /* ============ RÉSUMÉS VISUELS ============ */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .summary-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .summary-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-color: var(--virt-color);
+        }
+
+        .summary-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .summary-icon.virt { background: rgba(168, 85, 247, 0.2); }
+        .summary-icon.docker { background: rgba(14, 165, 233, 0.2); }
+        .summary-icon.cloud { background: rgba(249, 115, 22, 0.2); }
+
+        .summary-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .summary-content {
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .summary-content .key {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .summary-content .def {
+            color: var(--text-secondary);
+        }
+
+        .summary-list {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        .summary-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .summary-list li:last-child { border-bottom: none; }
+
+        .summary-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 0.6rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table th {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .mnemonic-box {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(14, 165, 233, 0.1));
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-left: 3px solid var(--virt-color);
+        }
+
+        .mnemonic-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--virt-color);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .mnemonic-text {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* ============ MNEMONIQUES ============ */
+        .mnemonic-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            transition: all 0.3s;
+        }
+
+        .mnemonic-card:hover { border-color: var(--cloud-color); }
+
+        .mnemonic-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .mnemonic-emoji {
+            font-size: 2.5rem;
+        }
+
+        .mnemonic-concept {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--cloud-color);
+        }
+
+        .mnemonic-phrase {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(34, 211, 238, 0.1));
+            border-radius: 12px;
+            margin: 1rem 0;
+            line-height: 1.4;
+        }
+
+        .mnemonic-phrase .highlight {
+            color: var(--cloud-color);
+        }
+
+        .mnemonic-explanation {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
         }
 
         @media (max-width: 768px) {
-            h1 { font-size: 2rem; }
-            .container { padding: 1rem; }
-            .tech-btn { padding: 0.75rem 1.25rem; font-size: 0.9rem; }
-            .tab { padding: 0.6rem 1rem; font-size: 0.85rem; }
+            h1 { font-size: 1.8rem; }
+            .method-btn { padding: 0.7rem 1rem; font-size: 0.85rem; }
+            .flashcard-wrapper { height: 380px; }
+            .flashcard-question { font-size: 1.2rem; }
+            .match-container { grid-template-columns: 1fr; gap: 1rem; }
+            .summary-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🎯 NoSQL Exam Prep</h1>
-            <p class="subtitle">MongoDB • Redis • Cassandra - Tout en un!</p>
+            <h1>🧠 Mémorisation Active</h1>
+            <p class="subtitle">Apprends autrement : Flashcards, Textes à trous, Associations & Résumés</p>
         </header>
 
-        <div class="tech-selector">
-            <button class="tech-btn mongo active" onclick="setTech('all')">
-                <span class="tech-icon">📚</span> Tout
+        <div class="method-nav">
+            <button class="method-btn active" onclick="showMethod('flashcards')">
+                <span>🎴</span> Flashcards
             </button>
-            <button class="tech-btn mongo" onclick="setTech('mongo')">
-                <span class="tech-icon">🍃</span> MongoDB
+            <button class="method-btn" onclick="showMethod('fillblanks')">
+                <span>✏️</span> Textes à Trous
             </button>
-            <button class="tech-btn redis" onclick="setTech('redis')">
-                <span class="tech-icon">🔴</span> Redis
+            <button class="method-btn" onclick="showMethod('matching')">
+                <span>🔗</span> Associations
             </button>
-            <button class="tech-btn cassandra" onclick="setTech('cassandra')">
-                <span class="tech-icon">🔷</span> Cassandra
+            <button class="method-btn" onclick="showMethod('summaries')">
+                <span>📋</span> Résumés
+            </button>
+            <button class="method-btn" onclick="showMethod('mnemonics')">
+                <span>💡</span> Mnémoniques
             </button>
         </div>
 
-        <div class="stats-bar">
-            <div class="stat">
-                <div class="stat-value" id="score">0</div>
-                <div class="stat-label">Score</div>
+        <div class="topic-filter">
+            <button class="topic-btn active all" onclick="setTopic('all')">📚 Tout</button>
+            <button class="topic-btn virt" onclick="setTopic('virt')">🖥️ Virtualisation</button>
+            <button class="topic-btn docker" onclick="setTopic('docker')">🐳 Docker</button>
+            <button class="topic-btn cloud" onclick="setTopic('cloud')">☁️ Cloud</button>
+        </div>
+
+        <!-- ============ FLASHCARDS ============ -->
+        <div id="flashcards" class="section active">
+            <div class="flashcard-container">
+                <div class="flashcard-wrapper">
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-face flashcard-front">
+                            <span class="flashcard-category" id="fc-category">VIRT</span>
+                            <p class="flashcard-question" id="fc-question">Chargement...</p>
+                            <p class="flashcard-hint">👆 Clique pour voir la réponse</p>
+                        </div>
+                        <div class="flashcard-face flashcard-back">
+                            <p class="flashcard-answer" id="fc-answer">Réponse...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-nav">
+                    <button class="nav-btn" onclick="prevCard()">◀</button>
+                    <div class="card-counter">
+                        <span id="currentCard">1</span> / <span id="totalCards">0</span>
+                    </div>
+                    <button class="nav-btn" onclick="nextCard()">▶</button>
+                </div>
             </div>
-            <div class="stat">
-                <div class="stat-value" id="answered">0</div>
-                <div class="stat-label">Répondu</div>
+        </div>
+
+        <!-- ============ TEXTES À TROUS ============ -->
+        <div id="fillblanks" class="section">
+            <div id="fillBlanksContainer"></div>
+        </div>
+
+        <!-- ============ ASSOCIATIONS ============ -->
+        <div id="matching" class="section">
+            <div class="match-container" id="matchContainer">
+                <div class="match-column">
+                    <h3>📝 Termes</h3>
+                    <div id="matchTerms"></div>
+                </div>
+                <div class="match-column">
+                    <h3>📖 Définitions</h3>
+                    <div id="matchDefs"></div>
+                </div>
             </div>
-            <div class="stat">
-                <div class="stat-value" id="total">0</div>
-                <div class="stat-label">Total</div>
+            <div class="match-score">
+                Associations correctes : <span id="matchScore">0</span> / <span id="matchTotal">0</span>
             </div>
+            <button class="reset-btn" onclick="resetMatching()">🔄 Recommencer</button>
         </div>
 
-        <div class="progress-container">
-            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        <!-- ============ RÉSUMÉS VISUELS ============ -->
+        <div id="summaries" class="section">
+            <div class="summary-grid" id="summaryGrid"></div>
         </div>
 
-        <div class="tabs">
-            <button class="tab active" onclick="showSection('theory')">📚 Questions Cours</button>
-            <button class="tab" onclick="showSection('commands')">💻 Commandes</button>
-            <button class="tab" onclick="showSection('cheatsheet')">📋 Aide-Mémoire</button>
-        </div>
-
-        <div id="theory" class="section active">
-            <div id="theoryQuestions"></div>
-        </div>
-
-        <div id="commands" class="section">
-            <div id="commandExercises"></div>
-        </div>
-
-        <div id="cheatsheet" class="section">
-            <div class="cheatsheet-grid" id="cheatsheetGrid"></div>
+        <!-- ============ MNÉMONIQUES ============ -->
+        <div id="mnemonics" class="section">
+            <div id="mnemonicsContainer"></div>
         </div>
     </div>
 
     <script>
         // ==================== DONNÉES ====================
         
-        // Questions de cours basées sur les PDFs
-        const theoryQuestions = [
-            // ========== MONGODB ==========
+        // FLASHCARDS
+        const flashcards = [
+            // VIRTUALISATION
             {
-                question: "Qu'est-ce qu'un document dans MongoDB?",
-                options: ["Une table relationnelle", "Une entité structurée composée de champs et valeurs (format JSON/BSON)", "Un fichier texte", "Une clé primaire"],
-                correct: 1,
-                explanation: "Un document est une entité structurée avec des champs et valeurs associées. Format BSON (Binary JSON), structure hiérarchique.",
-                tech: "mongo"
+                question: "Hyperviseur Type 1 vs Type 2 ?",
+                answer: "<strong>Type 1 (Bare-metal)</strong> : S'installe DIRECTEMENT sur le hardware<br><br><strong>Type 2 (Hosted)</strong> : S'installe SUR un OS existant<br><br>💡 Type 1 = Plus performant (pas d'OS intermédiaire)",
+                category: "virt"
             },
             {
-                question: "Que signifie 'schemaless' dans MongoDB?",
-                options: ["Pas de base de données", "Pas de collections", "Pas besoin de définir les champs au préalable", "Pas de documents"],
-                correct: 2,
-                explanation: "Schemaless = il n'est pas nécessaire de définir au préalable les champs. Les documents peuvent être hétérogènes.",
-                tech: "mongo"
+                question: "3 exemples d'hyperviseurs Type 1 ?",
+                answer: "<strong>1. VMware ESXi</strong> — Leader entreprise<br><strong>2. Microsoft Hyper-V</strong> — Intégré Windows Server<br><strong>3. Citrix XenServer / KVM</strong><br><br>💡 Mnémonique : <strong>E</strong>SXi <strong>H</strong>yper-V <strong>X</strong>en = EHX",
+                category: "virt"
             },
             {
-                question: "Qu'est-ce qu'une collection dans MongoDB?",
-                options: ["Un document", "Un regroupement de documents (similaire aux tables)", "Une clé", "Un index"],
-                correct: 1,
-                explanation: "Une collection est un regroupement de documents, semblable aux tables dans les SGBDR.",
-                tech: "mongo"
+                question: "3 exemples d'hyperviseurs Type 2 ?",
+                answer: "<strong>1. VMware Workstation</strong> — Pro Windows/Linux<br><strong>2. Oracle VirtualBox</strong> — Gratuit multiplateforme<br><strong>3. Parallels Desktop</strong> — Mac<br><br>💡 Ce sont des APPLICATIONS qu'on installe",
+                category: "virt"
             },
             {
-                question: "Quels sont les 4 types de données prédéfinis en JSON?",
-                options: ["int, float, char, bool", "string, number, boolean, null", "text, integer, bit, void", "str, num, bool, none"],
-                correct: 1,
-                explanation: "JSON définit 4 types: string, number, boolean (true/false) et null.",
-                tech: "mongo"
+                question: "Quelles ressources alloue un hyperviseur ?",
+                answer: "<strong>C</strong>PU (vCPU)<br><strong>R</strong>AM (mémoire)<br><strong>S</strong>tockage (disque virtuel)<br><strong>R</strong>éseau (vNIC)<br><br>💡 Mnémonique : <strong>CRSR</strong> = Ce que tu Réserves pour ta VM",
+                category: "virt"
             },
             {
-                question: "Quel opérateur vérifie si un champ existe dans MongoDB?",
-                options: ["$has", "$contains", "$exists", "$find"],
-                correct: 2,
-                explanation: "$exists: true retourne les documents ayant le champ, $exists: false ceux sans le champ.",
-                tech: "mongo"
+                question: "Rôle du Datastore dans VMware ?",
+                answer: "<strong>Stockage des fichiers VM :</strong><br>• Disques virtuels (.vmdk)<br>• Fichiers de configuration (.vmx)<br>• Snapshots<br>• Fichiers swap<br><br>💡 C'est le \"disque dur\" où vivent les VMs",
+                category: "virt"
             },
             {
-                question: "Quelle est la syntaxe du OU logique dans MongoDB?",
-                options: ["{ key1 || key2 }", "{ $or: [{cond1}, {cond2}] }", "{ OR: [cond1, cond2] }", "{ key1 OR key2 }"],
-                correct: 1,
-                explanation: "$or s'utilise avec un tableau: db.col.find({$or: [{cond1}, {cond2}]})",
-                tech: "mongo"
+                question: "vCenter Server, c'est quoi ?",
+                answer: "<strong>Plateforme de gestion CENTRALISÉE</strong><br><br>Permet de gérer :<br>• Plusieurs hôtes ESXi<br>• Clusters de VMs<br>• vMotion, DRS, HA<br><br>💡 vCenter = Le \"chef d'orchestre\" de vSphere",
+                category: "virt"
             },
             {
-                question: "Quel opérateur ajoute un élément à un tableau sans écraser?",
-                options: ["$add", "$append", "$push", "$insert"],
-                correct: 2,
-                explanation: "$push ajoute des éléments à un tableau sans écraser. Syntaxe: {$push: {champ: valeur}}",
-                tech: "mongo"
+                question: "Système Hôte vs Système Invité ?",
+                answer: "<strong>HÔTE (Host)</strong> = Ce qui HÉBERGE<br>→ L'hyperviseur ou l'OS qui fait tourner les VMs<br><br><strong>INVITÉ (Guest)</strong> = Ce qui est HÉBERGÉ<br>→ L'OS installé DANS la VM<br><br>💡 L'hôte invite le guest chez lui 🏠",
+                category: "virt"
             },
             {
-                question: "Différence entre updateOne() et updateMany()?",
-                options: ["Aucune", "updateOne = 1 doc, updateMany = tous les docs correspondants", "updateMany est plus lent", "updateOne utilise $set"],
-                correct: 1,
-                explanation: "updateOne() modifie UN SEUL document (le premier trouvé), updateMany() modifie TOUS les documents correspondants.",
-                tech: "mongo"
+                question: "Qu'est-ce que la consolidation de serveurs ?",
+                answer: "<strong>Regrouper plusieurs serveurs virtuels sur moins de machines physiques</strong><br><br>Avantages :<br>• Réduction coûts (moins de hardware)<br>• Meilleure utilisation des ressources<br>• Économies d'énergie<br>• Gestion simplifiée",
+                category: "virt"
             },
             {
-                question: "Quel opérateur pour les expressions régulières?",
-                options: ["$search", "$regex", "$pattern", "$match"],
-                correct: 1,
-                explanation: "$regex permet les recherches par motifs. Ex: db.col.find({nom: /^i/}) = noms commençant par 'i'.",
-                tech: "mongo"
-            },
-            {
-                question: "Que fait l'opérateur $unset?",
-                options: ["Met à null", "Supprime complètement le champ", "Réinitialise", "Annule"],
-                correct: 1,
-                explanation: "$unset supprime complètement un champ. Ex: {$unset: {champ: 1}}",
-                tech: "mongo"
-            },
-            {
-                question: "Quel opérateur incrémente une valeur numérique?",
-                options: ["$add", "$increase", "$inc", "$plus"],
-                correct: 2,
-                explanation: "$inc incrémente (ou décrémente avec valeur négative). Opération atomique.",
-                tech: "mongo"
-            },
-            {
-                question: "Comment supprimer TOUS les documents sans supprimer la collection?",
-                options: ["db.col.delete()", "db.col.remove({})", "db.col.clear()", "db.col.drop()"],
-                correct: 1,
-                explanation: "db.col.remove({}) avec filtre vide supprime tous les documents. drop() supprime la collection entière.",
-                tech: "mongo"
-            },
-            {
-                question: "Quel opérateur renomme un champ?",
-                options: ["$rename", "$change", "$move", "$alias"],
-                correct: 0,
-                explanation: "$rename renomme un champ. Ex: {$rename: {'ancien': 'nouveau'}}",
-                tech: "mongo"
-            },
-            {
-                question: "Que retourne .pretty() dans MongoDB?",
-                options: ["Comptage", "Résultats formatés lisibles", "Seulement les clés", "Erreur"],
-                correct: 1,
-                explanation: ".pretty() formate les résultats de manière lisible et indentée.",
-                tech: "mongo"
-            },
-            {
-                question: "Quel type $type représente String?",
-                options: ["1", "2", "4", "8"],
-                correct: 1,
-                explanation: "Type 2 = String. Autres: 1=Double, 4=Array, 8=Boolean, 9=Date, 10=Null.",
-                tech: "mongo"
+                question: "Qu'est-ce que vMotion ?",
+                answer: "<strong>Migration LIVE de VMs</strong><br><br>Déplace une VM d'un hôte ESXi vers un autre<br>SANS interruption de service !<br><br>Nécessite :<br>• vCenter Server<br>• Stockage partagé<br><br>💡 La VM \"déménage\" sans s'éteindre",
+                category: "virt"
             },
 
-            // ========== REDIS ==========
+            // DOCKER
             {
-                question: "Que signifie Redis?",
-                options: ["Remote Data System", "Remote Dictionary Server", "Real-time Database", "Rapid Data Index"],
-                correct: 1,
-                explanation: "Redis = Remote Dictionary Server. Base NoSQL en mémoire, modèle clé-valeur.",
-                tech: "redis"
+                question: "docker run vs docker start ?",
+                answer: "<strong>docker run</strong> = CRÉE + DÉMARRE<br>→ Nouveau conteneur à partir d'une image<br><br><strong>docker start</strong> = DÉMARRE seulement<br>→ Un conteneur existant qui est arrêté<br><br>💡 run = create + start",
+                category: "docker"
             },
             {
-                question: "Où Redis stocke-t-il principalement ses données?",
-                options: ["Disque dur", "SSD", "RAM (mémoire vive)", "Cloud"],
-                correct: 2,
-                explanation: "Redis stocke en RAM pour un accès ultra-rapide. Inconvénient: données perdues si serveur s'arrête.",
-                tech: "redis"
+                question: "Réseau Bridge vs Overlay ?",
+                answer: "<strong>Bridge</strong> = Réseau LOCAL<br>→ Conteneurs sur UN SEUL hôte<br><br><strong>Overlay</strong> = Réseau MULTI-HÔTES<br>→ Docker Swarm, conteneurs sur PLUSIEURS machines<br><br>💡 Bridge = local, Overlay = distribué",
+                category: "docker"
             },
             {
-                question: "Quelle commande stocke une paire clé-valeur dans Redis?",
-                options: ["PUT key value", "INSERT key value", "SET key value", "ADD key value"],
-                correct: 2,
-                explanation: "SET key value stocke la paire. Si la clé existe, valeur écrasée.",
-                tech: "redis"
+                question: "Rôle d'un Volume Docker ?",
+                answer: "<strong>PERSISTER les données</strong><br><br>• Données survivent si conteneur supprimé<br>• Partage entre conteneurs possible<br>• Stocké en dehors du conteneur<br><br>💡 Sans volume, données perdues à la suppression !",
+                category: "docker"
             },
             {
-                question: "Quelle commande récupère une valeur dans Redis?",
-                options: ["FETCH key", "GET key", "READ key", "SELECT key"],
-                correct: 1,
-                explanation: "GET key récupère la valeur stockée dans la clé.",
-                tech: "redis"
+                question: "Dockerfile : FROM, COPY, RUN, CMD ?",
+                answer: "<strong>FROM</strong> = Image de BASE<br><strong>COPY</strong> = Copier fichiers DANS l'image<br><strong>RUN</strong> = Exécuter pendant le BUILD<br><strong>CMD</strong> = Commande au DÉMARRAGE<br><br>💡 FROM → COPY → RUN → CMD (dans cet ordre !)",
+                category: "docker"
             },
             {
-                question: "Que retourne EXISTS si la clé existe?",
-                options: ["true", "La valeur", "1", "OK"],
-                correct: 2,
-                explanation: "EXISTS retourne 1 si existe, 0 sinon.",
-                tech: "redis"
+                question: "VM vs Conteneur : différences clés ?",
+                answer: "<strong>VM</strong> : OS COMPLET, Go, minutes pour boot<br><strong>Conteneur</strong> : Partage KERNEL, Mo, secondes pour boot<br><br>VM = Isolation forte, plusieurs OS<br>Conteneur = Léger, rapide, même kernel<br><br>💡 Conteneur = Version \"light\" de la VM",
+                category: "docker"
             },
             {
-                question: "Quelle commande incrémente de 1?",
-                options: ["ADD key", "INCR key", "PLUS key", "INCREMENT key"],
-                correct: 1,
-                explanation: "INCR key augmente de 1. INCRBY key N augmente de N.",
-                tech: "redis"
+                question: "Qu'est-ce qu'un Docker Registry ?",
+                answer: "<strong>Dépôt d'images Docker</strong><br><br>• Docker Hub = Registry public par défaut<br>• Registries privés : Harbor, AWS ECR, Azure ACR<br><br>C'est comme un \"App Store\" pour images Docker<br><br>💡 docker pull = télécharger depuis registry",
+                category: "docker"
             },
             {
-                question: "Différence entre FLUSHDB et FLUSHALL?",
-                options: ["Aucune", "FLUSHDB = base courante, FLUSHALL = toutes les bases", "FLUSHALL plus rapide", "FLUSHDB = 1 clé"],
-                correct: 1,
-                explanation: "FLUSHDB vide la base courante, FLUSHALL vide TOUTES les bases Redis.",
-                tech: "redis"
+                question: "Image Docker vs Conteneur ?",
+                answer: "<strong>Image</strong> = Template IMMUABLE<br>→ Blueprint, lecture seule<br><br><strong>Conteneur</strong> = Instance EN EXÉCUTION<br>→ Image qui \"tourne\"<br><br>💡 Image = Recette, Conteneur = Gâteau cuit",
+                category: "docker"
             },
             {
-                question: "LPUSH ajoute un élément où dans une liste?",
-                options: ["À la fin", "Au DÉBUT", "Au milieu", "Aléatoire"],
-                correct: 1,
-                explanation: "LPUSH = Left Push = début. RPUSH = Right Push = fin.",
-                tech: "redis"
+                question: "Docker Compose : up, down, stop ?",
+                answer: "<strong>up</strong> = Créer + Démarrer services<br><strong>stop</strong> = Arrêter (sans supprimer)<br><strong>down</strong> = Arrêter + Supprimer<br><strong>down -v</strong> = + Supprimer volumes<br><br>💡 up ↔ down (opposés)",
+                category: "docker"
             },
             {
-                question: "Comment afficher TOUS les éléments d'une liste?",
-                options: ["LGET list", "LALL list", "LRANGE list 0 -1", "LSHOW list"],
-                correct: 2,
-                explanation: "LRANGE list 0 -1 affiche du premier (0) au dernier (-1) élément.",
-                tech: "redis"
+                question: "3 solutions d'orchestration de conteneurs ?",
+                answer: "<strong>1. Kubernetes (K8s)</strong> — Leader industrie<br><strong>2. Docker Swarm</strong> — Intégré à Docker<br><strong>3. Apache Mesos</strong><br><br>Rôle : Déploiement auto, scaling, haute dispo<br><br>💡 Orchestration = Gérer plein de conteneurs",
+                category: "docker"
+            },
+            
+            // REGISTRY & IMAGES
+            {
+                question: "Qu'est-ce qu'une Image Docker ?",
+                answer: "<strong>Template IMMUABLE en lecture seule</strong><br><br>Contient :<br>• Code de l'application<br>• Dépendances et librairies<br>• Configuration<br><br>💡 Image = RECETTE<br>Conteneur = GÂTEAU préparé avec la recette",
+                category: "docker"
             },
             {
-                question: "Quelle est la caractéristique principale d'un Set Redis?",
-                options: ["Éléments ordonnés", "Éléments UNIQUES (pas de doublons)", "Taille limitée", "Objets complexes"],
-                correct: 1,
-                explanation: "Un Set stocke des valeurs uniques. Doublons ignorés automatiquement.",
-                tech: "redis"
+                question: "Qu'est-ce qu'un Docker Registry ?",
+                answer: "<strong>Dépôt centralisé pour stocker et distribuer des images</strong><br><br>• <strong>Docker Hub</strong> = Registry public par défaut<br>• Registries privés : Harbor, AWS ECR, Azure ACR, GCR<br><br>💡 Registry = \"App Store\" pour images Docker",
+                category: "docker"
             },
             {
-                question: "Quelle commande ajoute à un Set?",
-                options: ["SADD set elem", "SSET set elem", "SINSERT set elem", "SPUSH set elem"],
-                correct: 0,
-                explanation: "SADD (Set Add) ajoute des éléments, ignore les doublons.",
-                tech: "redis"
+                question: "Image vs Conteneur : quelle différence ?",
+                answer: "<strong>IMAGE</strong> = Template statique (lecture seule)<br>→ Stockée dans un Registry<br>→ Ne change jamais<br><br><strong>CONTENEUR</strong> = Instance en exécution<br>→ Créé à partir d'une image<br>→ Peut être modifié (temporairement)<br><br>💡 1 image → plusieurs conteneurs",
+                category: "docker"
             },
             {
-                question: "SISMEMBER vérifie quoi?",
-                options: ["Taille du set", "Si élément est membre du set", "Type du set", "Nom du set"],
-                correct: 1,
-                explanation: "SISMEMBER set elem vérifie l'appartenance. Retourne 1 si présent, 0 sinon.",
-                tech: "redis"
+                question: "Structure d'un nom d'image Docker ?",
+                answer: "<strong>[registry/][utilisateur/]nom[:tag]</strong><br><br>Exemples :<br>• <strong>nginx</strong> → nginx:latest sur Docker Hub<br>• <strong>nginx:1.25</strong> → version spécifique<br>• <strong>monuser/monapp:v2</strong> → image perso<br>• <strong>gcr.io/projet/app:prod</strong> → registry privé<br><br>💡 Sans tag = :latest par défaut",
+                category: "docker"
             },
             {
-                question: "Que retourne SDIFF set1 set2?",
-                options: ["Éléments communs", "Union", "Éléments de set1 PAS dans set2", "Nombre différences"],
-                correct: 2,
-                explanation: "SDIFF = différence. SINTER = intersection (communs). SUNION = union (tous).",
-                tech: "redis"
+                question: "Commandes pour gérer les images ?",
+                answer: "<strong>docker pull</strong> → Télécharger depuis registry<br><strong>docker images</strong> → Lister images locales<br><strong>docker rmi</strong> → Supprimer une image<br><strong>docker build -t</strong> → Construire une image<br><strong>docker push</strong> → Envoyer vers registry<br><strong>docker tag</strong> → Renommer/tagger image<br><br>💡 pull = télécharger, push = envoyer",
+                category: "docker"
             },
             {
-                question: "Qu'est-ce qu'un Hash dans Redis?",
-                options: ["Fonction cryptage", "Collection de paires champ-valeur", "Liste ordonnée", "Compression"],
-                correct: 1,
-                explanation: "Hash = collection de paires champ-valeur associée à une clé.",
-                tech: "redis"
+                question: "Qu'est-ce que Docker Hub ?",
+                answer: "<strong>Registry PUBLIC par défaut de Docker</strong><br><br>• Images officielles (nginx, mysql, python...)<br>• Images communautaires<br>• Repos privés (limités en gratuit)<br>• Automated builds depuis GitHub<br><br>URL : hub.docker.com<br><br>💡 C'est le \"GitHub des images Docker\"",
+                category: "docker"
             },
             {
-                question: "Quelle commande définit un champ dans un Hash?",
-                options: ["HPUT hash field val", "HSET hash field val", "HADD hash field val", "HINSERT hash field val"],
-                correct: 1,
-                explanation: "HSET hash champ valeur définit ou met à jour un champ.",
-                tech: "redis"
+                question: "Qu'est-ce qu'un tag d'image ?",
+                answer: "<strong>Version ou variante d'une image</strong><br><br>Exemples pour python :<br>• python:<strong>3.11</strong> → version 3.11<br>• python:<strong>3.11-slim</strong> → version légère<br>• python:<strong>3.11-alpine</strong> → ultra-légère<br>• python:<strong>latest</strong> → dernière version<br><br>💡 Toujours spécifier un tag en prod !",
+                category: "docker"
             },
             {
-                question: "HGETALL retourne quoi?",
-                options: ["Une valeur", "TOUTES les paires champ-valeur", "Les clés seulement", "Les valeurs seulement"],
-                correct: 1,
-                explanation: "HGETALL = tout le hash. HKEYS = champs. HVALS = valeurs.",
-                tech: "redis"
+                question: "Comment les images Docker sont structurées ?",
+                answer: "<strong>Système de COUCHES (Layers)</strong><br><br>• Chaque instruction Dockerfile = 1 couche<br>• Couches en lecture seule<br>• Partagées entre images (cache)<br>• Conteneur ajoute couche R/W au-dessus<br><br>💡 Layers = Comme un mille-feuille 🍰",
+                category: "docker"
             },
 
-            // ========== CASSANDRA ==========
+            // CLOUD
             {
-                question: "Comment sont stockées les données dans Cassandra?",
-                options: ["Par lignes", "Par COLONNES", "Par documents", "Par graphes"],
-                correct: 1,
-                explanation: "Base orientée-colonnes: données stockées par colonnes entières, pas par lignes.",
-                tech: "cassandra"
+                question: "5 caractéristiques du Cloud (NIST) ?",
+                answer: "<strong>S</strong>elf-service à la demande<br><strong>A</strong>ccès réseau large<br><strong>P</strong>ool de ressources<br><strong>É</strong>lasticité rapide<br><strong>S</strong>ervice mesuré (pay-as-you-go)<br><br>💡 Mnémonique : <strong>SAPÉS</strong> dans le cloud !",
+                category: "cloud"
             },
             {
-                question: "Équivalent d'une base de données dans Cassandra?",
-                options: ["Table", "Column Family", "Keyspace", "Partition"],
-                correct: 2,
-                explanation: "Keyspace = base de données dans Cassandra.",
-                tech: "cassandra"
+                question: "IaaS vs PaaS vs SaaS ?",
+                answer: "<strong>IaaS</strong> = Infrastructure (VMs, stockage)<br>→ AWS EC2, Azure VMs<br><br><strong>PaaS</strong> = Plateforme (+ runtime, middleware)<br>→ Heroku, Google App Engine<br><br><strong>SaaS</strong> = Software (app complète)<br>→ Gmail, Office 365<br><br>💡 Plus on monte, moins on gère",
+                category: "cloud"
             },
             {
-                question: "De quoi est composée une colonne Cassandra?",
-                options: ["Juste valeur", "Nom + valeur", "Nom + Valeur + Timestamp", "Clé + document"],
-                correct: 2,
-                explanation: "Colonne = triplet: Nom + Valeur (max 2Go) + Timestamp.",
-                tech: "cassandra"
+                question: "Cloud Public vs Privé vs Hybride ?",
+                answer: "<strong>Public</strong> = Partagé, chez le provider<br>→ AWS, Azure, GCP<br><br><strong>Privé</strong> = Dédié à UNE organisation<br>→ VMware, OpenStack<br><br><strong>Hybride</strong> = Public + Privé combinés<br><br>💡 Hybride = Le meilleur des 2 mondes",
+                category: "cloud"
             },
             {
-                question: "Qu'est-ce que la Row Key?",
-                options: ["Nom colonne", "Identifiant UNIQUE de la ligne", "Nom table", "Type requête"],
-                correct: 1,
-                explanation: "Row Key = identifiant unique d'une ligne dans une Column Family.",
-                tech: "cassandra"
+                question: "Qu'est-ce que l'élasticité cloud ?",
+                answer: "<strong>Capacité à SCALE automatiquement</strong><br><br>• Scale UP = Plus de ressources<br>• Scale DOWN = Moins de ressources<br><br>Selon la DEMANDE réelle !<br><br>💡 Comme un élastique : s'adapte à la charge",
+                category: "cloud"
             },
             {
-                question: "Avantage principal du stockage par colonnes?",
-                options: ["Toutes données lues", "Seules colonnes nécessaires lues", "Jointures rapides", "Insertions rapides"],
-                correct: 1,
-                explanation: "On lit uniquement les colonnes demandées = requêtes analytiques très rapides.",
-                tech: "cassandra"
+                question: "3 grands providers Cloud ?",
+                answer: "<strong>1. AWS</strong> (Amazon) — ~32% marché<br><strong>2. Azure</strong> (Microsoft) — ~22% marché<br><strong>3. GCP</strong> (Google) — ~10% marché<br><br>💡 Mnémonique : <strong>AAG</strong> = Amazon Azure Google",
+                category: "cloud"
             },
             {
-                question: "Les jointures sont-elles possibles dans Cassandra?",
-                options: ["Oui comme SQL", "NON, pas de jointures", "Seulement INNER JOIN", "Entre Keyspaces"],
-                correct: 1,
-                explanation: "Cassandra ne supporte PAS les jointures. Modélisation différente requise.",
-                tech: "cassandra"
+                question: "Responsabilité partagée, c'est quoi ?",
+                answer: "<strong>Provider gère :</strong> Infrastructure physique, réseau, hyperviseur<br><br><strong>Client gère :</strong> Données, config, accès, (OS pour IaaS)<br><br>💡 \"Sécurité DU cloud\" vs \"Sécurité DANS le cloud\"",
+                category: "cloud"
             },
             {
-                question: "Quel langage utilise Cassandra?",
-                options: ["SQL standard", "MongoDB Query", "CQL (Cassandra Query Language)", "Redis Commands"],
-                correct: 2,
-                explanation: "CQL = Cassandra Query Language, similaire à SQL mais adapté aux colonnes.",
-                tech: "cassandra"
+                question: "Région vs Zone de disponibilité ?",
+                answer: "<strong>Région</strong> = Zone géographique<br>→ Paris, Virginie, Tokyo...<br><br><strong>Availability Zone (AZ)</strong> = Datacenter DANS une région<br>→ Isolé, redondant<br><br>💡 1 Région = Plusieurs AZ (pour la haute dispo)",
+                category: "cloud"
             },
             {
-                question: "Syntaxe pour créer un Keyspace?",
-                options: ["CREATE DATABASE", "CREATE KEYSPACE nom WITH REPLICATION = {...}", "NEW KEYSPACE", "MAKE KEYSPACE"],
-                correct: 1,
-                explanation: "CREATE KEYSPACE nom WITH REPLICATION = {'class': 'SimpleStrategy', 'replication_factor': 1};",
-                tech: "cassandra"
-            },
-            {
-                question: "Que signifie replication_factor?",
-                options: ["Nombre colonnes", "Nombre tables", "Nombre de nœuds pour répliquer", "Taille max"],
-                correct: 2,
-                explanation: "replication_factor = nombre de nœuds où les données sont répliquées (tolérance pannes).",
-                tech: "cassandra"
-            },
-            {
-                question: "Commande pour se positionner dans un Keyspace?",
-                options: ["SELECT", "USE keyspace", "OPEN", "SWITCH"],
-                correct: 1,
-                explanation: "USE nom_keyspace pour se positionner dedans.",
-                tech: "cassandra"
-            },
-            {
-                question: "Inconvénient principal des bases orientées-colonnes?",
-                options: ["Lectures lentes", "Insertions de lignes plus coûteuses", "Pas d'ajout colonnes", "Stockage inefficace"],
-                correct: 1,
-                explanation: "Insérer une ligne = écrire dans plusieurs colonnes séparées = plus coûteux.",
-                tech: "cassandra"
-            },
-            {
-                question: "Stratégie de réplication pour cluster simple/local?",
-                options: ["NetworkTopologyStrategy", "SimpleStrategy", "LocalStrategy", "BasicStrategy"],
-                correct: 1,
-                explanation: "SimpleStrategy pour cluster simple/local. NetworkTopology pour multi-datacenter.",
-                tech: "cassandra"
-            },
-            {
-                question: "Cas d'usage typiques de Cassandra?",
-                options: ["Petites apps", "Réseaux sociaux, IoT, logs, Big Data temps réel", "Jeux vidéo", "Apps bureautiques"],
-                correct: 1,
-                explanation: "Cassandra: réseaux sociaux, IoT, logs, recommandations, Big Data temps réel.",
-                tech: "cassandra"
-            },
-            {
-                question: "D'où vient Cassandra?",
-                options: ["Google", "Amazon", "Facebook (maintenant Apache)", "Microsoft"],
-                correct: 2,
-                explanation: "Cassandra né chez Facebook, maintenant fondation Apache. Architecture inspirée de Dynamo (Amazon).",
-                tech: "cassandra"
-            },
-            {
-                question: "Comment supprimer un Keyspace?",
-                options: ["DELETE KEYSPACE", "REMOVE KEYSPACE", "DROP KEYSPACE nom", "DESTROY KEYSPACE"],
-                correct: 2,
-                explanation: "DROP KEYSPACE nom supprime le keyspace et toutes ses données.",
-                tech: "cassandra"
+                question: "Serverless, ça veut dire quoi ?",
+                answer: "<strong>Le provider gère TOUT le serveur</strong><br><br>Tu te concentres sur le CODE uniquement !<br><br>Facturation à l'EXÉCUTION (par requête)<br><br>Ex: AWS Lambda, Azure Functions<br><br>💡 Pas \"sans serveur\" mais \"serveur invisible\"",
+                category: "cloud"
             }
         ];
 
-        // Exercices de commandes basés sur les PDFs
-        const commandExercises = [
-            // ========== MONGODB ==========
+        // TEXTES À TROUS
+        const fillBlanks = [
             {
-                task: "Créer/utiliser une base de données <span class='highlight'>ecole</span>",
-                solution: "use ecole",
-                tech: "mongo"
+                text: "Un hyperviseur de <input class='blank-input' data-answer='type 1'> s'installe directement sur le matériel (bare-metal), tandis qu'un hyperviseur de <input class='blank-input' data-answer='type 2'> s'installe sur un système d'exploitation existant.",
+                category: "virt"
             },
             {
-                task: "Créer une collection <span class='highlight'>etudiants</span>",
-                solution: "db.createCollection('etudiants')",
-                tech: "mongo"
+                text: "VMware <input class='blank-input' data-answer='esxi'> est un hyperviseur de Type 1, alors que Oracle <input class='blank-input' data-answer='virtualbox'> est un hyperviseur de Type 2.",
+                category: "virt"
             },
             {
-                task: "Insérer un étudiant: nom='hamdaoui', classe='5IIR', certifications=[{titre:'NOSQL'}, {titre:'JAVA'}]",
-                solution: `db.etudiants.insertOne({
-    nom: 'hamdaoui',
-    classe: '5IIR',
-    certifications: [{titre: 'NOSQL'}, {titre: 'JAVA'}]
-})`,
-                tech: "mongo"
+                text: "Le <input class='blank-input' data-answer='datastore'> dans VMware ESXi est l'emplacement de stockage qui contient les fichiers des machines virtuelles (.vmdk, .vmx, snapshots).",
+                category: "virt"
             },
             {
-                task: "Afficher les étudiants de classe <span class='highlight'>5IIR</span> avec certification <span class='highlight'>NOSQL</span>",
-                solution: `db.etudiants.find({
-    classe: '5IIR',
-    'certifications.titre': 'NOSQL'
-}).pretty()`,
-                tech: "mongo"
+                text: "<input class='blank-input' data-answer='vcenter'> Server est la plateforme de gestion centralisée qui permet de gérer plusieurs hôtes ESXi.",
+                category: "virt"
             },
             {
-                task: "Renommer le champ <span class='highlight'>classe</span> en <span class='highlight'>groupe</span> pour tous",
-                solution: `db.etudiants.updateMany({}, {$rename: {'classe': 'groupe'}})`,
-                tech: "mongo"
+                text: "La <input class='blank-input' data-answer='consolidation'> de serveurs consiste à regrouper plusieurs serveurs virtuels sur moins de machines physiques.",
+                category: "virt"
             },
             {
-                task: "Afficher étudiants des groupes <span class='highlight'>GI</span>, <span class='highlight'>5IIR3</span> ou <span class='highlight'>finance</span>",
-                solution: `db.etudiants.find({
-    $or: [{groupe: 'GI'}, {groupe: '5IIR3'}, {groupe: 'finance'}]
-}).pretty()`,
-                tech: "mongo"
+                text: "La commande docker <input class='blank-input' data-answer='run'> crée et démarre un nouveau conteneur, tandis que docker <input class='blank-input' data-answer='start'> démarre un conteneur existant arrêté.",
+                category: "docker"
             },
             {
-                task: "Modifier le groupe de <span class='highlight'>hamdaoui</span> en <span class='highlight'>GI</span>",
-                solution: `db.etudiants.updateOne({nom: 'hamdaoui'}, {$set: {groupe: 'GI'}})`,
-                tech: "mongo"
+                text: "Le driver réseau <input class='blank-input' data-answer='bridge'> est utilisé pour les conteneurs sur un seul hôte, tandis que <input class='blank-input' data-answer='overlay'> est utilisé pour Docker Swarm (multi-hôtes).",
+                category: "docker"
             },
             {
-                task: "Supprimer la collection <span class='highlight'>etudiants</span>",
-                solution: "db.etudiants.drop()",
-                tech: "mongo"
+                text: "Un <input class='blank-input' data-answer='volume'> Docker permet de persister les données au-delà du cycle de vie du conteneur.",
+                category: "docker"
             },
             {
-                task: "Trouver étudiants dont le nom commence par <span class='highlight'>h</span>",
-                solution: `db.etudiants.find({nom: /^h/i}).pretty()`,
-                tech: "mongo"
+                text: "Dans un Dockerfile, <input class='blank-input' data-answer='from'> définit l'image de base, <input class='blank-input' data-answer='copy'> copie des fichiers, <input class='blank-input' data-answer='run'> exécute une commande au build, et <input class='blank-input' data-answer='cmd'> définit la commande par défaut.",
+                category: "docker"
             },
             {
-                task: "Augmenter l'âge de tous les étudiants de <span class='highlight'>1</span>",
-                solution: `db.etudiants.updateMany({}, {$inc: {age: 1}})`,
-                tech: "mongo"
+                text: "Un conteneur partage le <input class='blank-input' data-answer='kernel'> de l'hôte, tandis qu'une VM a son propre <input class='blank-input' data-answer='os'> complet.",
+                category: "docker"
             },
             {
-                task: "Ajouter certification <span class='highlight'>Python</span> à <span class='highlight'>hamdaoui</span>",
-                solution: `db.etudiants.updateOne({nom: 'hamdaoui'}, {$push: {certifications: {titre: 'Python'}}})`,
-                tech: "mongo"
+                text: "<input class='blank-input' data-answer='kubernetes'> (ou K8s) est la solution d'orchestration de conteneurs la plus populaire.",
+                category: "docker"
             },
             {
-                task: "Supprimer le champ <span class='highlight'>age</span> de tous les documents",
-                solution: `db.etudiants.updateMany({}, {$unset: {age: 1}})`,
-                tech: "mongo"
-            },
-
-            // ========== REDIS ==========
-            {
-                task: "Stocker la valeur <span class='highlight'>25</span> dans la clé <span class='highlight'>age</span>",
-                solution: "SET age 25",
-                tech: "redis"
+                text: "Une <input class='blank-input' data-answer='image'> Docker est un template immuable en lecture seule, tandis qu'un <input class='blank-input' data-answer='conteneur'> est une instance en exécution de cette image.",
+                category: "docker"
             },
             {
-                task: "Récupérer la valeur de <span class='highlight'>age</span>",
-                solution: "GET age",
-                tech: "redis"
+                text: "Un <input class='blank-input' data-answer='registry'> est un dépôt centralisé pour stocker et distribuer des images Docker. Le registry public par défaut est <input class='blank-input' data-answer='docker hub'>.",
+                category: "docker"
             },
             {
-                task: "Vérifier si la clé <span class='highlight'>nom</span> existe",
-                solution: "EXISTS nom",
-                tech: "redis"
+                text: "La commande docker <input class='blank-input' data-answer='pull'> télécharge une image depuis un registry, tandis que docker <input class='blank-input' data-answer='push'> envoie une image vers un registry.",
+                category: "docker"
             },
             {
-                task: "Incrémenter <span class='highlight'>age</span> de <span class='highlight'>5</span>",
-                solution: "INCRBY age 5",
-                tech: "redis"
+                text: "Un <input class='blank-input' data-answer='tag'> permet d'identifier une version spécifique d'une image Docker (ex: nginx:1.25). Sans tag, Docker utilise <input class='blank-input' data-answer='latest'> par défaut.",
+                category: "docker"
             },
             {
-                task: "Supprimer la clé <span class='highlight'>age</span>",
-                solution: "DEL age",
-                tech: "redis"
+                text: "Les images Docker sont composées de <input class='blank-input' data-answer='couches'> (layers) empilées. Chaque instruction du Dockerfile crée une nouvelle couche.",
+                category: "docker"
             },
             {
-                task: "Créer liste <span class='highlight'>pays</span> avec 'france', 'maroc', 'espagne'",
-                solution: "RPUSH pays france maroc espagne",
-                tech: "redis"
+                text: "Les 5 caractéristiques du cloud selon le NIST sont : self-service à la demande, accès réseau large, pool de ressources, <input class='blank-input' data-answer='élasticité'> rapide, et service mesuré.",
+                category: "cloud"
             },
             {
-                task: "Afficher TOUS les éléments de <span class='highlight'>pays</span>",
-                solution: "LRANGE pays 0 -1",
-                tech: "redis"
+                text: "<input class='blank-input' data-answer='iaas'> fournit l'infrastructure (VMs, stockage), <input class='blank-input' data-answer='paas'> fournit la plateforme de développement, et <input class='blank-input' data-answer='saas'> fournit des applications complètes.",
+                category: "cloud"
             },
             {
-                task: "Ajouter <span class='highlight'>allemagne</span> au DÉBUT de <span class='highlight'>pays</span>",
-                solution: "LPUSH pays allemagne",
-                tech: "redis"
+                text: "Le cloud <input class='blank-input' data-answer='hybride'> combine le cloud public et le cloud privé pour bénéficier des avantages des deux.",
+                category: "cloud"
             },
             {
-                task: "Créer Set <span class='highlight'>users</span> avec 'zineb', 'amine', 'ali'",
-                solution: "SADD users zineb amine ali",
-                tech: "redis"
+                text: "Les 3 principaux providers cloud sont <input class='blank-input' data-answer='aws'> (Amazon), <input class='blank-input' data-answer='azure'> (Microsoft), et <input class='blank-input' data-answer='gcp'> (Google).",
+                category: "cloud"
             },
             {
-                task: "Vérifier si <span class='highlight'>amine</span> est dans <span class='highlight'>users</span>",
-                solution: "SISMEMBER users amine",
-                tech: "redis"
-            },
-            {
-                task: "Afficher tous les membres de <span class='highlight'>users</span>",
-                solution: "SMEMBERS users",
-                tech: "redis"
-            },
-            {
-                task: "Créer Hash <span class='highlight'>etudiant</span> avec nom='Ahmed', age=22",
-                solution: "HSET etudiant nom Ahmed age 22",
-                tech: "redis"
-            },
-            {
-                task: "Récupérer le <span class='highlight'>nom</span> du Hash <span class='highlight'>etudiant</span>",
-                solution: "HGET etudiant nom",
-                tech: "redis"
-            },
-            {
-                task: "Afficher TOUT le Hash <span class='highlight'>etudiant</span>",
-                solution: "HGETALL etudiant",
-                tech: "redis"
-            },
-
-            // ========== CASSANDRA ==========
-            {
-                task: "Créer Keyspace <span class='highlight'>ecole</span> (SimpleStrategy, replication=1)",
-                solution: `CREATE KEYSPACE ecole WITH REPLICATION = {'class': 'SimpleStrategy', 'replication_factor': 1};`,
-                tech: "cassandra"
-            },
-            {
-                task: "Se positionner dans le Keyspace <span class='highlight'>ecole</span>",
-                solution: "USE ecole;",
-                tech: "cassandra"
-            },
-            {
-                task: "Créer table <span class='highlight'>etudiant</span> (id UUID PRIMARY KEY, nom text, filiere text)",
-                solution: `CREATE TABLE etudiant (
-    id UUID PRIMARY KEY,
-    nom text,
-    filiere text
-);`,
-                tech: "cassandra"
-            },
-            {
-                task: "Insérer: nom='Nadia', filiere='Info' (UUID auto)",
-                solution: `INSERT INTO etudiant (id, nom, filiere) VALUES (uuid(), 'Nadia', 'Info');`,
-                tech: "cassandra"
-            },
-            {
-                task: "Afficher tous les étudiants",
-                solution: "SELECT * FROM etudiant;",
-                tech: "cassandra"
-            },
-            {
-                task: "Ajouter colonne <span class='highlight'>age</span> (int) à table etudiant",
-                solution: "ALTER TABLE etudiant ADD age int;",
-                tech: "cassandra"
-            },
-            {
-                task: "Supprimer colonne <span class='highlight'>age</span> de table etudiant",
-                solution: "ALTER TABLE etudiant DROP age;",
-                tech: "cassandra"
-            },
-            {
-                task: "Supprimer la table <span class='highlight'>etudiant</span>",
-                solution: "DROP TABLE etudiant;",
-                tech: "cassandra"
-            },
-            {
-                task: "Supprimer le Keyspace <span class='highlight'>ecole</span>",
-                solution: "DROP KEYSPACE ecole;",
-                tech: "cassandra"
+                text: "Le modèle de responsabilité <input class='blank-input' data-answer='partagée'> définit que le provider gère l'infrastructure et le client gère ses données et accès.",
+                category: "cloud"
             }
         ];
 
-        // Aide-mémoire
-        const cheatsheetData = [
-            // MONGODB
-            {
-                title: "🍃 MongoDB - CRUD",
-                code: `db.col.insertOne({...})
-db.col.find({condition}).pretty()
-db.col.updateOne({filtre}, {$set: {...}})
-db.col.updateMany({}, {$set: {...}})
-db.col.remove({condition})`,
-                tech: "mongo"
-            },
-            {
-                title: "🍃 MongoDB - Opérateurs",
-                code: `$set    : modifier valeur
-$unset  : supprimer champ
-$inc    : incrémenter
-$push   : ajouter au tableau
-$rename : renommer champ
-$exists : champ existe?
-$regex  : expression régulière
-$or     : OU logique
-$and    : ET logique`,
-                tech: "mongo"
-            },
-            {
-                title: "🍃 MongoDB - Comparaison",
-                code: `$eq  : égal        $ne  : différent
-$gt  : >           $gte : >=
-$lt  : <           $lte : <=
-$in  : dans liste  $nin : pas dans`,
-                tech: "mongo"
-            },
-            {
-                title: "🔴 Redis - Strings",
-                code: `SET key value     # Stocker
-GET key           # Récupérer
-EXISTS key        # Existe? (1/0)
-DEL key           # Supprimer
-INCR key          # +1
-INCRBY key N      # +N
-DECR key          # -1`,
-                tech: "redis"
-            },
-            {
-                title: "🔴 Redis - Listes",
-                code: `LPUSH list val    # Ajouter DÉBUT
-RPUSH list val    # Ajouter FIN
-LRANGE list 0 -1  # Afficher tout
-LLEN list         # Longueur
-LPOP list         # Suppr début
-RPOP list         # Suppr fin`,
-                tech: "redis"
-            },
-            {
-                title: "🔴 Redis - Sets",
-                code: `SADD set elem     # Ajouter
-SREM set elem     # Supprimer
-SMEMBERS set      # Afficher
-SISMEMBER set e   # Est membre?
-SCARD set         # Compter
-SDIFF s1 s2       # Différence
-SINTER s1 s2      # Intersection
-SUNION s1 s2      # Union`,
-                tech: "redis"
-            },
-            {
-                title: "🔴 Redis - Hash",
-                code: `HSET h field val  # Définir
-HGET h field      # Récupérer
-HGETALL h         # Tout
-HKEYS h           # Clés
-HVALS h           # Valeurs
-HDEL h field      # Supprimer
-HEXISTS h field   # Existe?
-HINCRBY h f N     # +N`,
-                tech: "redis"
-            },
-            {
-                title: "🔷 Cassandra - Keyspace",
-                code: `CREATE KEYSPACE nom WITH REPLICATION = {
-  'class': 'SimpleStrategy',
-  'replication_factor': 1
-};
-USE nom;
-DROP KEYSPACE nom;`,
-                tech: "cassandra"
-            },
-            {
-                title: "🔷 Cassandra - Tables",
-                code: `CREATE TABLE nom (
-  id UUID PRIMARY KEY,
-  col1 text,
-  col2 int
-);
-ALTER TABLE nom ADD col type;
-ALTER TABLE nom DROP col;
-DROP TABLE nom;`,
-                tech: "cassandra"
-            },
-            {
-                title: "🔷 Cassandra - CRUD",
-                code: `INSERT INTO t (cols) VALUES (vals);
-SELECT * FROM t;
-SELECT col1, col2 FROM t;
-UPDATE t SET col=val WHERE key=val;
-DELETE FROM t WHERE key=val;`,
-                tech: "cassandra"
-            },
-            {
-                title: "🔷 Cassandra - Structure",
-                code: `Keyspace    → Base de données
-Table       → Column Family
-Row Key     → ID unique ligne
-Colonne     → Nom + Valeur + Timestamp
-Partition   → Lignes même nœud`,
-                tech: "cassandra"
-            },
-            {
-                title: "📊 Comparatif NoSQL",
-                code: `MongoDB   : Document (JSON/BSON)
-Redis     : Clé-Valeur (en RAM)
-Cassandra : Orienté-Colonnes
+        // ASSOCIATIONS
+        const matchingPairs = [
+            { term: "ESXi", def: "Hyperviseur Type 1 de VMware", category: "virt" },
+            { term: "VirtualBox", def: "Hyperviseur Type 2 gratuit", category: "virt" },
+            { term: "Datastore", def: "Stockage des fichiers VM", category: "virt" },
+            { term: "vCenter", def: "Gestion centralisée VMware", category: "virt" },
+            { term: "vMotion", def: "Migration live de VMs", category: "virt" },
+            { term: "docker run", def: "Créer + démarrer conteneur", category: "docker" },
+            { term: "docker start", def: "Démarrer conteneur existant", category: "docker" },
+            { term: "Volume", def: "Persistance des données", category: "docker" },
+            { term: "Bridge", def: "Réseau local (un hôte)", category: "docker" },
+            { term: "Overlay", def: "Réseau multi-hôtes Swarm", category: "docker" },
+            { term: "FROM", def: "Image de base Dockerfile", category: "docker" },
+            { term: "CMD", def: "Commande au démarrage", category: "docker" },
+            { term: "Kubernetes", def: "Orchestration conteneurs #1", category: "docker" },
+            { term: "Image Docker", def: "Template immuable lecture seule", category: "docker" },
+            { term: "Registry", def: "Dépôt central d'images Docker", category: "docker" },
+            { term: "Docker Hub", def: "Registry public par défaut", category: "docker" },
+            { term: "Tag", def: "Version d'une image (ex: :latest)", category: "docker" },
+            { term: "docker pull", def: "Télécharger image du registry", category: "docker" },
+            { term: "docker push", def: "Envoyer image vers registry", category: "docker" },
+            { term: "Layers", def: "Couches empilées d'une image", category: "docker" },
+            { term: "IaaS", def: "VMs et infrastructure", category: "cloud" },
+            { term: "PaaS", def: "Plateforme de développement", category: "cloud" },
+            { term: "SaaS", def: "Applications complètes (Gmail)", category: "cloud" },
+            { term: "Élasticité", def: "Scaling auto selon demande", category: "cloud" },
+            { term: "AWS", def: "Cloud Amazon (~32% marché)", category: "cloud" },
+            { term: "Région", def: "Zone géographique cloud", category: "cloud" },
+            { term: "Serverless", def: "Infra invisible, code only", category: "cloud" }
+        ];
 
-Mongo  → Flexible, requêtes riches
-Redis  → Ultra-rapide, cache
-Cassan → Big Data, analytique`,
-                tech: "all"
+        // RÉSUMÉS VISUELS
+        const summaries = [
+            {
+                title: "Hyperviseurs : Type 1 vs Type 2",
+                icon: "🖥️",
+                category: "virt",
+                content: `
+                    <table class="comparison-table">
+                        <tr><th>Type 1 (Bare-metal)</th><th>Type 2 (Hosted)</th></tr>
+                        <tr><td>Sur le HARDWARE</td><td>Sur un OS existant</td></tr>
+                        <tr><td>Plus performant</td><td>Plus facile à installer</td></tr>
+                        <tr><td>ESXi, Hyper-V, KVM</td><td>VirtualBox, Workstation</td></tr>
+                        <tr><td>Production/Entreprise</td><td>Dev/Test/Personnel</td></tr>
+                    </table>
+                `
+            },
+            {
+                title: "VMware vSphere : Composants",
+                icon: "⚙️",
+                category: "virt",
+                content: `
+                    <ul class="summary-list">
+                        <li><span class="key">ESXi</span> <span class="def">— Hyperviseur bare-metal</span></li>
+                        <li><span class="key">vCenter</span> <span class="def">— Gestion centralisée multi-hôtes</span></li>
+                        <li><span class="key">Datastore</span> <span class="def">— Stockage VMs (.vmdk, .vmx)</span></li>
+                        <li><span class="key">vMotion</span> <span class="def">— Migration live sans downtime</span></li>
+                        <li><span class="key">DRS</span> <span class="def">— Équilibrage charge automatique</span></li>
+                        <li><span class="key">HA</span> <span class="def">— Haute disponibilité</span></li>
+                    </ul>
+                `
+            },
+            {
+                title: "Consolidation : Avantages",
+                icon: "📦",
+                category: "virt",
+                content: `
+                    <ul class="summary-list">
+                        <li>✅ <span class="key">Réduction coûts</span> <span class="def">— Moins de hardware</span></li>
+                        <li>✅ <span class="key">Meilleure utilisation</span> <span class="def">— Ressources optimisées</span></li>
+                        <li>✅ <span class="key">Économies énergie</span> <span class="def">— Moins de serveurs physiques</span></li>
+                        <li>✅ <span class="key">Flexibilité</span> <span class="def">— Provisioning rapide</span></li>
+                        <li>✅ <span class="key">Gestion simplifiée</span> <span class="def">— Un point de contrôle</span></li>
+                    </ul>
+                `
+            },
+            {
+                title: "Docker : Commandes Essentielles",
+                icon: "🐳",
+                category: "docker",
+                content: `
+                    <ul class="summary-list">
+                        <li><span class="key">docker pull</span> <span class="def">— Télécharger image</span></li>
+                        <li><span class="key">docker run -d</span> <span class="def">— Créer + démarrer (détaché)</span></li>
+                        <li><span class="key">docker ps</span> <span class="def">— Lister conteneurs actifs</span></li>
+                        <li><span class="key">docker stop/start</span> <span class="def">— Arrêter/Démarrer</span></li>
+                        <li><span class="key">docker rm/rmi</span> <span class="def">— Supprimer conteneur/image</span></li>
+                        <li><span class="key">docker exec -it</span> <span class="def">— Entrer dans conteneur</span></li>
+                    </ul>
+                `
+            },
+            {
+                title: "Dockerfile : Structure",
+                icon: "📄",
+                category: "docker",
+                content: `
+                    <ul class="summary-list">
+                        <li><span class="key">FROM</span> <span class="def">— Image de base (1ère ligne)</span></li>
+                        <li><span class="key">WORKDIR</span> <span class="def">— Répertoire de travail</span></li>
+                        <li><span class="key">COPY/ADD</span> <span class="def">— Copier fichiers dans image</span></li>
+                        <li><span class="key">RUN</span> <span class="def">— Exécuter pendant BUILD</span></li>
+                        <li><span class="key">EXPOSE</span> <span class="def">— Documenter port</span></li>
+                        <li><span class="key">CMD</span> <span class="def">— Commande par défaut</span></li>
+                    </ul>
+                    <div class="mnemonic-box">
+                        <div class="mnemonic-title">💡 Ordre typique</div>
+                        <div class="mnemonic-text">FROM → WORKDIR → COPY → RUN → EXPOSE → CMD</div>
+                    </div>
+                `
+            },
+            {
+                title: "Images Docker & Registry",
+                icon: "📦",
+                category: "docker",
+                content: `
+                    <ul class="summary-list">
+                        <li><span class="key">Image</span> <span class="def">— Template immuable (recette)</span></li>
+                        <li><span class="key">Conteneur</span> <span class="def">— Instance en exécution (gâteau)</span></li>
+                        <li><span class="key">Registry</span> <span class="def">— Dépôt d'images (App Store)</span></li>
+                        <li><span class="key">Docker Hub</span> <span class="def">— Registry public par défaut</span></li>
+                        <li><span class="key">Tag</span> <span class="def">— Version d'image (:latest, :1.25)</span></li>
+                        <li><span class="key">Layers</span> <span class="def">— Couches empilées (cache)</span></li>
+                    </ul>
+                    <div class="mnemonic-box">
+                        <div class="mnemonic-title">💡 Commandes clés</div>
+                        <div class="mnemonic-text">pull = télécharger | push = envoyer | images = lister | rmi = supprimer</div>
+                    </div>
+                `
+            },
+            {
+                title: "Registries Docker",
+                icon: "🏪",
+                category: "docker",
+                content: `
+                    <table class="comparison-table">
+                        <tr><th>Registry Public</th><th>Registry Privé</th></tr>
+                        <tr><td>Docker Hub</td><td>Harbor, AWS ECR, Azure ACR, GCR</td></tr>
+                        <tr><td>Images publiques</td><td>Images internes/confidentielles</td></tr>
+                        <tr><td>Gratuit (limité)</td><td>Payant / Self-hosted</td></tr>
+                        <tr><td>Communauté</td><td>Entreprise</td></tr>
+                    </table>
+                    <div class="mnemonic-box">
+                        <div class="mnemonic-title">💡 Format image avec registry privé</div>
+                        <div class="mnemonic-text">registry.exemple.com/projet/image:tag</div>
+                    </div>
+                `
+            },
+            {
+                title: "VM vs Conteneur",
+                icon: "⚖️",
+                category: "docker",
+                content: `
+                    <table class="comparison-table">
+                        <tr><th>Machine Virtuelle</th><th>Conteneur</th></tr>
+                        <tr><td>OS COMPLET</td><td>Partage KERNEL hôte</td></tr>
+                        <tr><td>Taille : Go</td><td>Taille : Mo</td></tr>
+                        <tr><td>Boot : Minutes</td><td>Boot : Secondes</td></tr>
+                        <tr><td>Isolation forte</td><td>Isolation process</td></tr>
+                        <tr><td>Multi-OS possible</td><td>Même famille OS</td></tr>
+                    </table>
+                `
+            },
+            {
+                title: "Modèles de Service Cloud",
+                icon: "☁️",
+                category: "cloud",
+                content: `
+                    <ul class="summary-list">
+                        <li><span class="key">IaaS</span> <span class="def">— Infrastructure (VMs, stockage, réseau)</span><br>→ AWS EC2, Azure VMs</li>
+                        <li><span class="key">PaaS</span> <span class="def">— Plateforme (+ runtime, middleware)</span><br>→ Heroku, App Engine</li>
+                        <li><span class="key">SaaS</span> <span class="def">— Software (app complète)</span><br>→ Gmail, Office 365, Salesforce</li>
+                    </ul>
+                    <div class="mnemonic-box">
+                        <div class="mnemonic-title">💡 Plus on monte, moins on gère</div>
+                        <div class="mnemonic-text">IaaS → PaaS → SaaS = De plus en plus géré par le provider</div>
+                    </div>
+                `
+            },
+            {
+                title: "Types de Cloud",
+                icon: "🌐",
+                category: "cloud",
+                content: `
+                    <ul class="summary-list">
+                        <li><span class="key">Public</span> <span class="def">— Partagé, chez provider (AWS, Azure, GCP)</span></li>
+                        <li><span class="key">Privé</span> <span class="def">— Dédié à une organisation</span></li>
+                        <li><span class="key">Hybride</span> <span class="def">— Public + Privé combinés</span></li>
+                        <li><span class="key">Multi-Cloud</span> <span class="def">— Plusieurs providers</span></li>
+                    </ul>
+                `
+            },
+            {
+                title: "5 Caractéristiques Cloud (NIST)",
+                icon: "📋",
+                category: "cloud",
+                content: `
+                    <ul class="summary-list">
+                        <li>1️⃣ <span class="key">Self-service à la demande</span></li>
+                        <li>2️⃣ <span class="key">Accès réseau large</span></li>
+                        <li>3️⃣ <span class="key">Pool de ressources</span></li>
+                        <li>4️⃣ <span class="key">Élasticité rapide</span></li>
+                        <li>5️⃣ <span class="key">Service mesuré</span> (pay-as-you-go)</li>
+                    </ul>
+                    <div class="mnemonic-box">
+                        <div class="mnemonic-title">💡 Mnémonique : SAPÉS</div>
+                        <div class="mnemonic-text">Self-service, Accès, Pool, Élasticité, Service mesuré</div>
+                    </div>
+                `
+            }
+        ];
+
+        // MNÉMONIQUES
+        const mnemonics = [
+            {
+                emoji: "🏠",
+                concept: "Hôte vs Invité",
+                phrase: "L'<span class='highlight'>Hôte</span> invite le <span class='highlight'>Guest</span> chez lui",
+                explanation: "L'hôte (hyperviseur/OS) héberge les invités (VMs). Comme un hôte qui reçoit des invités à la maison !",
+                category: "virt"
+            },
+            {
+                emoji: "🥇",
+                concept: "Hyperviseur Type 1 = Bare-metal",
+                phrase: "Type <span class='highlight'>1</span> = <span class='highlight'>1</span>er sur le hardware",
+                explanation: "Type 1 s'installe en PREMIER, directement sur le matériel. Type 2 arrive en 2ème, sur l'OS.",
+                category: "virt"
+            },
+            {
+                emoji: "📦",
+                concept: "CRSR - Ressources VM",
+                phrase: "<span class='highlight'>C</span>PU <span class='highlight'>R</span>AM <span class='highlight'>S</span>tockage <span class='highlight'>R</span>éseau",
+                explanation: "Les 4 ressources qu'un hyperviseur alloue à une VM : CPU, RAM, Stockage (disque), Réseau.",
+                category: "virt"
+            },
+            {
+                emoji: "🎬",
+                concept: "docker run = create + start",
+                phrase: "<span class='highlight'>RUN</span> = <span class='highlight'>R</span>ien <span class='highlight'>U</span>tilisé, <span class='highlight'>N</span>ouveau conteneur",
+                explanation: "docker run CRÉE un nouveau conteneur (rien n'existait avant). docker start démarre un conteneur EXISTANT.",
+                category: "docker"
+            },
+            {
+                emoji: "🌉",
+                concept: "Bridge vs Overlay",
+                phrase: "<span class='highlight'>Bridge</span> = 1 machine, <span class='highlight'>Over</span>lay = passe <span class='highlight'>par-dessus</span> plusieurs",
+                explanation: "Bridge relie des conteneurs sur UN hôte. Overlay passe PAR-DESSUS le réseau pour connecter plusieurs hôtes.",
+                category: "docker"
+            },
+            {
+                emoji: "📝",
+                concept: "Dockerfile : FROM → CMD",
+                phrase: "<span class='highlight'>F</span>rançois <span class='highlight'>C</span>opie <span class='highlight'>R</span>apidement <span class='highlight'>C</span>hez lui",
+                explanation: "FROM (image base) → COPY (fichiers) → RUN (installer) → CMD (commande). L'ordre logique du Dockerfile.",
+                category: "docker"
+            },
+            {
+                emoji: "🍰",
+                concept: "Image = Recette, Conteneur = Gâteau",
+                phrase: "<span class='highlight'>Image</span> = Recette 📖, <span class='highlight'>Conteneur</span> = Gâteau cuit 🎂",
+                explanation: "L'image est le template (la recette) qui ne change pas. Le conteneur est l'instance créée (le gâteau). Une recette peut faire plusieurs gâteaux !",
+                category: "docker"
+            },
+            {
+                emoji: "🏪",
+                concept: "Registry = App Store",
+                phrase: "<span class='highlight'>Registry</span> = App Store pour <span class='highlight'>Images</span>",
+                explanation: "Docker Hub est comme un App Store : tu télécharges (pull) des images prêtes à l'emploi. Tu peux aussi publier (push) tes propres images.",
+                category: "docker"
+            },
+            {
+                emoji: "⬇️⬆️",
+                concept: "Pull vs Push",
+                phrase: "<span class='highlight'>PULL</span> = Télécharger ⬇️ | <span class='highlight'>PUSH</span> = Envoyer ⬆️",
+                explanation: "docker pull = télécharger une image DEPUIS le registry. docker push = envoyer une image VERS le registry. Comme Git pull/push !",
+                category: "docker"
+            },
+            {
+                emoji: "🏷️",
+                concept: "Tags d'images",
+                phrase: "Pas de tag = <span class='highlight'>:latest</span> par défaut !",
+                explanation: "nginx = nginx:latest. En production, TOUJOURS spécifier un tag précis (nginx:1.25) pour éviter les surprises lors des mises à jour.",
+                category: "docker"
+            },
+            {
+                emoji: "👔",
+                concept: "5 caractéristiques Cloud - SAPÉS",
+                phrase: "On est <span class='highlight'>SAPÉS</span> dans le cloud !",
+                explanation: "Self-service, Accès réseau, Pool ressources, Élasticité, Service mesuré. Les 5 caractéristiques NIST du cloud.",
+                category: "cloud"
+            },
+            {
+                emoji: "🎂",
+                concept: "IaaS < PaaS < SaaS",
+                phrase: "La <span class='highlight'>Pizza</span> as a Service",
+                explanation: "IaaS = Tu fais ta pizza (ingrédients fournis). PaaS = Pizza prête à cuire. SaaS = Pizza livrée chaude. Plus on monte, moins on fait !",
+                category: "cloud"
+            },
+            {
+                emoji: "🏆",
+                concept: "AWS > Azure > GCP",
+                phrase: "<span class='highlight'>A</span>mazon <span class='highlight'>A</span>zure <span class='highlight'>G</span>oogle = AAG",
+                explanation: "Les 3 leaders cloud dans l'ordre de parts de marché : AWS (~32%), Azure (~22%), GCP (~10%).",
+                category: "cloud"
+            },
+            {
+                emoji: "🤝",
+                concept: "Responsabilité Partagée",
+                phrase: "Provider = <span class='highlight'>DU</span> cloud, Client = <span class='highlight'>DANS</span> le cloud",
+                explanation: "Le provider sécurise l'infrastructure (DU cloud). Le client sécurise ses données et accès (DANS le cloud).",
+                category: "cloud"
             }
         ];
 
         // ==================== LOGIQUE ====================
         
-        let score = 0;
-        let answered = 0;
-        let currentTech = 'all';
-        let currentColor = '--mongo-color';
+        let currentTopic = 'all';
+        let currentCardIndex = 0;
+        let filteredFlashcards = [...flashcards];
+        let selectedTerm = null;
+        let matchedCount = 0;
 
-        function getFilteredQuestions() {
-            if (currentTech === 'all') return theoryQuestions;
-            return theoryQuestions.filter(q => q.tech === currentTech);
-        }
-
-        function getFilteredCommands() {
-            if (currentTech === 'all') return commandExercises;
-            return commandExercises.filter(c => c.tech === currentTech);
-        }
-
-        function getFilteredCheatsheet() {
-            if (currentTech === 'all') return cheatsheetData;
-            return cheatsheetData.filter(c => c.tech === currentTech || c.tech === 'all');
-        }
-
-        function setTech(tech) {
-            currentTech = tech;
-            document.querySelectorAll('.tech-btn').forEach(b => b.classList.remove('active'));
-            
-            if (tech === 'all') {
-                document.querySelector('.tech-btn.mongo').classList.add('active');
-                currentColor = '--mongo-color';
-            } else if (tech === 'mongo') {
-                document.querySelectorAll('.tech-btn.mongo')[1].classList.add('active');
-                currentColor = '--mongo-color';
-            } else if (tech === 'redis') {
-                document.querySelector('.tech-btn.redis').classList.add('active');
-                currentColor = '--redis-color';
-            } else {
-                document.querySelector('.tech-btn.cassandra').classList.add('active');
-                currentColor = '--cassandra-color';
-            }
-
-            document.documentElement.style.setProperty('--current-accent', `var(${currentColor})`);
-            
-            renderAll();
-        }
-
-        function renderAll() {
-            const filteredQ = getFilteredQuestions();
-            const filteredC = getFilteredCommands();
-            document.getElementById('total').textContent = filteredQ.length + filteredC.length;
-            
-            renderTheoryQuestions();
-            renderCommandExercises();
-            renderCheatsheet();
-            updateStats();
-        }
-
-        function updateStats() {
-            const filteredQ = getFilteredQuestions();
-            const filteredC = getFilteredCommands();
-            
-            let filteredScore = 0;
-            let filteredAnswered = 0;
-
-            filteredQ.forEach((q, i) => {
-                const globalIndex = theoryQuestions.indexOf(q);
-                const card = document.getElementById(`theory-${globalIndex}`);
-                if (card && card.dataset.answered) {
-                    filteredAnswered++;
-                    if (card.dataset.correct === 'true') filteredScore++;
-                }
-            });
-
-            filteredC.forEach((c, i) => {
-                const globalIndex = commandExercises.indexOf(c);
-                const card = document.getElementById(`command-${globalIndex}`);
-                if (card && card.dataset.answered) {
-                    filteredAnswered++;
-                    if (card.dataset.scored === 'true') filteredScore++;
-                }
-            });
-
-            document.getElementById('score').textContent = filteredScore;
-            document.getElementById('answered').textContent = filteredAnswered;
-            
-            const total = filteredQ.length + filteredC.length;
-            const progress = total > 0 ? (filteredAnswered / total) * 100 : 0;
-            document.getElementById('progressBar').style.width = progress + '%';
-        }
-
-        function showSection(sectionId) {
-            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            document.getElementById(sectionId).classList.add('active');
+        // Filtrer par topic
+        function setTopic(topic) {
+            currentTopic = topic;
+            document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
             event.target.classList.add('active');
+            
+            // Mettre à jour toutes les sections
+            updateFlashcards();
+            renderFillBlanks();
+            renderMatching();
+            renderSummaries();
+            renderMnemonics();
         }
 
-        function renderTheoryQuestions() {
-            const container = document.getElementById('theoryQuestions');
-            const filtered = getFilteredQuestions();
-            
-            container.innerHTML = filtered.map((q, displayIndex) => {
-                const globalIndex = theoryQuestions.indexOf(q);
-                return `
-                <div class="card" id="theory-${globalIndex}">
-                    <div class="card-header">
-                        <span class="question-number">Q${displayIndex + 1}</span>
-                        <span class="tech-badge ${q.tech}">${q.tech}</span>
-                    </div>
-                    <p class="question-text">${q.question}</p>
-                    <div class="options">
-                        ${q.options.map((opt, j) => `
-                            <div class="option" onclick="selectOption(${globalIndex}, ${j})">
-                                <span class="option-letter">${String.fromCharCode(65 + j)}</span>
-                                <span>${opt}</span>
-                            </div>
-                        `).join('')}
-                    </div>
-                    <div class="explanation" id="explanation-${globalIndex}">
-                        <div class="explanation-title">💡 Explication</div>
-                        <p>${q.explanation}</p>
-                    </div>
-                </div>
-            `}).join('');
+        // ============ FLASHCARDS ============
+        function updateFlashcards() {
+            filteredFlashcards = currentTopic === 'all' 
+                ? [...flashcards] 
+                : flashcards.filter(f => f.category === currentTopic);
+            currentCardIndex = 0;
+            renderCard();
         }
 
-        function selectOption(qIndex, optIndex) {
-            const card = document.getElementById(`theory-${qIndex}`);
-            const options = card.querySelectorAll('.option');
-            const explanation = document.getElementById(`explanation-${qIndex}`);
-            
-            if (card.dataset.answered) return;
-            card.dataset.answered = true;
-
-            const correct = theoryQuestions[qIndex].correct;
-            
-            options.forEach((opt, i) => {
-                opt.style.pointerEvents = 'none';
-                if (i === correct) opt.classList.add('correct');
-                else if (i === optIndex) opt.classList.add('wrong');
-            });
-
-            card.dataset.correct = (optIndex === correct).toString();
-            explanation.classList.add('show');
-            updateStats();
+        function renderCard() {
+            const card = filteredFlashcards[currentCardIndex];
+            document.getElementById('fc-category').textContent = card.category.toUpperCase();
+            document.getElementById('fc-category').className = `flashcard-category ${card.category}`;
+            document.getElementById('fc-question').textContent = card.question;
+            document.getElementById('fc-answer').innerHTML = card.answer;
+            document.getElementById('currentCard').textContent = currentCardIndex + 1;
+            document.getElementById('totalCards').textContent = filteredFlashcards.length;
+            document.getElementById('flashcard').classList.remove('flipped');
         }
 
-        function renderCommandExercises() {
-            const container = document.getElementById('commandExercises');
-            const filtered = getFilteredCommands();
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+        }
+
+        function nextCard() {
+            currentCardIndex = (currentCardIndex + 1) % filteredFlashcards.length;
+            renderCard();
+        }
+
+        function prevCard() {
+            currentCardIndex = (currentCardIndex - 1 + filteredFlashcards.length) % filteredFlashcards.length;
+            renderCard();
+        }
+
+        // ============ TEXTES À TROUS ============
+        function renderFillBlanks() {
+            const container = document.getElementById('fillBlanksContainer');
+            const filtered = currentTopic === 'all' 
+                ? fillBlanks 
+                : fillBlanks.filter(f => f.category === currentTopic);
             
-            container.innerHTML = filtered.map((ex, displayIndex) => {
-                const globalIndex = commandExercises.indexOf(ex);
-                return `
-                <div class="card" id="command-${globalIndex}">
-                    <div class="card-header">
-                        <span class="question-number">Ex${displayIndex + 1}</span>
-                        <span class="tech-badge ${ex.tech}">${ex.tech}</span>
+            container.innerHTML = filtered.map((item, index) => `
+                <div class="fill-blank-card">
+                    <div class="fill-blank-header">
+                        <span class="fill-blank-num">${index + 1}</span>
+                        <span class="tech-badge ${item.category}">${item.category}</span>
                     </div>
-                    <p class="command-task">${ex.task}</p>
-                    <textarea class="code-input" id="input-${globalIndex}" placeholder="Écris ta commande ici..."></textarea>
-                    <div class="btn-group">
-                        <button class="btn btn-primary" onclick="checkCommand(${globalIndex})">Vérifier</button>
-                        <button class="btn btn-secondary" onclick="showSolution(${globalIndex})">Solution</button>
+                    <div class="fill-blank-text">${item.text}</div>
+                    <div class="fill-actions">
+                        <button class="check-btn" onclick="checkFillBlank(this)">Vérifier</button>
+                        <button class="reveal-btn" onclick="revealFillBlank(this)">Voir réponses</button>
                     </div>
-                    <div class="solution-box" id="solution-${globalIndex}">
-                        <pre>${ex.solution}</pre>
-                    </div>
-                    <div id="result-${globalIndex}"></div>
-                </div>
-            `}).join('');
-        }
-
-        function showSolution(index) {
-            document.getElementById(`solution-${index}`).classList.add('show');
-            const card = document.getElementById(`command-${index}`);
-            if (!card.dataset.answered) {
-                card.dataset.answered = true;
-                updateStats();
-            }
-        }
-
-        function checkCommand(index) {
-            const input = document.getElementById(`input-${index}`).value.trim();
-            const solution = commandExercises[index].solution;
-            const resultDiv = document.getElementById(`result-${index}`);
-            const card = document.getElementById(`command-${index}`);
-
-            const normalize = (s) => s.toLowerCase().replace(/\s+/g, ' ').replace(/['"]/g, "'").replace(/;?\s*$/, '').trim();
-            
-            const isCorrect = normalize(input) === normalize(solution) || 
-                             normalize(solution).includes(normalize(input)) ||
-                             normalize(input).includes(normalize(solution).split('\n')[0]);
-
-            if (isCorrect) {
-                resultDiv.innerHTML = '<div class="result-badge success">✅ Correct!</div>';
-                card.dataset.scored = 'true';
-            } else {
-                resultDiv.innerHTML = '<div class="result-badge error">❌ Vérifie ta syntaxe</div>';
-            }
-
-            if (!card.dataset.answered) {
-                card.dataset.answered = true;
-            }
-            updateStats();
-        }
-
-        function renderCheatsheet() {
-            const container = document.getElementById('cheatsheetGrid');
-            const filtered = getFilteredCheatsheet();
-            
-            container.innerHTML = filtered.map(item => `
-                <div class="cheat-card">
-                    <div class="cheat-title">${item.title}</div>
-                    <div class="cheat-code">${item.code}</div>
+                    <div class="answer-reveal"></div>
                 </div>
             `).join('');
         }
 
+        function checkFillBlank(btn) {
+            const card = btn.closest('.fill-blank-card');
+            const inputs = card.querySelectorAll('.blank-input');
+            
+            inputs.forEach(input => {
+                const answer = input.dataset.answer.toLowerCase().trim();
+                const userAnswer = input.value.toLowerCase().trim();
+                
+                if (userAnswer === answer) {
+                    input.classList.remove('wrong');
+                    input.classList.add('correct');
+                } else if (userAnswer !== '') {
+                    input.classList.remove('correct');
+                    input.classList.add('wrong');
+                }
+            });
+        }
+
+        function revealFillBlank(btn) {
+            const card = btn.closest('.fill-blank-card');
+            const inputs = card.querySelectorAll('.blank-input');
+            const reveal = card.querySelector('.answer-reveal');
+            
+            let answers = [];
+            inputs.forEach(input => {
+                answers.push(input.dataset.answer);
+                input.value = input.dataset.answer;
+                input.classList.add('correct');
+            });
+            
+            reveal.innerHTML = '✅ Réponses : ' + answers.join(' | ');
+            reveal.classList.add('show');
+        }
+
+        // ============ ASSOCIATIONS ============
+        function renderMatching() {
+            const filtered = currentTopic === 'all' 
+                ? [...matchingPairs].slice(0, 10) 
+                : matchingPairs.filter(p => p.category === currentTopic);
+            
+            // Mélanger les définitions
+            const shuffledDefs = [...filtered].sort(() => Math.random() - 0.5);
+            
+            document.getElementById('matchTerms').innerHTML = filtered.map((p, i) => `
+                <div class="match-item" data-index="${i}" data-type="term" onclick="selectMatch(this, 'term', ${i})">
+                    ${p.term}
+                </div>
+            `).join('');
+            
+            document.getElementById('matchDefs').innerHTML = shuffledDefs.map((p, i) => {
+                const originalIndex = filtered.findIndex(f => f.def === p.def);
+                return `
+                    <div class="match-item" data-index="${originalIndex}" data-type="def" onclick="selectMatch(this, 'def', ${originalIndex})">
+                        ${p.def}
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('matchTotal').textContent = filtered.length;
+            document.getElementById('matchScore').textContent = 0;
+            matchedCount = 0;
+            selectedTerm = null;
+        }
+
+        function selectMatch(element, type, index) {
+            if (element.classList.contains('matched')) return;
+            
+            if (type === 'term') {
+                document.querySelectorAll('#matchTerms .match-item').forEach(e => e.classList.remove('selected'));
+                element.classList.add('selected');
+                selectedTerm = index;
+            } else if (selectedTerm !== null) {
+                if (selectedTerm === index) {
+                    // Correct match
+                    element.classList.add('matched');
+                    document.querySelector(`#matchTerms .match-item[data-index="${selectedTerm}"]`).classList.add('matched');
+                    document.querySelector(`#matchTerms .match-item[data-index="${selectedTerm}"]`).classList.remove('selected');
+                    matchedCount++;
+                    document.getElementById('matchScore').textContent = matchedCount;
+                } else {
+                    // Wrong match
+                    element.classList.add('wrong');
+                    setTimeout(() => element.classList.remove('wrong'), 500);
+                }
+                selectedTerm = null;
+            }
+        }
+
+        function resetMatching() {
+            renderMatching();
+        }
+
+        // ============ RÉSUMÉS ============
+        function renderSummaries() {
+            const container = document.getElementById('summaryGrid');
+            const filtered = currentTopic === 'all' 
+                ? summaries 
+                : summaries.filter(s => s.category === currentTopic);
+            
+            container.innerHTML = filtered.map(s => `
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <div class="summary-icon ${s.category}">${s.icon}</div>
+                        <div class="summary-title">${s.title}</div>
+                    </div>
+                    <div class="summary-content">${s.content}</div>
+                </div>
+            `).join('');
+        }
+
+        // ============ MNÉMONIQUES ============
+        function renderMnemonics() {
+            const container = document.getElementById('mnemonicsContainer');
+            const filtered = currentTopic === 'all' 
+                ? mnemonics 
+                : mnemonics.filter(m => m.category === currentTopic);
+            
+            container.innerHTML = filtered.map(m => `
+                <div class="mnemonic-card">
+                    <div class="mnemonic-header">
+                        <span class="mnemonic-emoji">${m.emoji}</span>
+                        <span class="mnemonic-concept">${m.concept}</span>
+                    </div>
+                    <div class="mnemonic-phrase">${m.phrase}</div>
+                    <p class="mnemonic-explanation">${m.explanation}</p>
+                </div>
+            `).join('');
+        }
+
+        // ============ NAVIGATION ============
+        function showMethod(methodId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(methodId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
         // Init
         document.addEventListener('DOMContentLoaded', () => {
-            renderAll();
+            renderCard();
+            renderFillBlanks();
+            renderMatching();
+            renderSummaries();
+            renderMnemonics();
+        });
+
+        // Keyboard navigation pour flashcards
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('flashcards').classList.contains('active')) {
+                if (e.key === 'ArrowRight') nextCard();
+                if (e.key === 'ArrowLeft') prevCard();
+                if (e.key === ' ') { e.preventDefault(); flipCard(); }
+            }
         });
     </script>
 </body>
 </html>
-
