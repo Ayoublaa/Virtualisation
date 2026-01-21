@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✍️ Écris TOUT le Code C# CRUD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d1117;
+            color: #c9d1d9;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        h1 {
+            text-align: center;
+            color: #58a6ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #8b949e;
+            margin-bottom: 2rem;
+        }
+
+        .exercise {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .exercise-header {
+            background: #21262d;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #30363d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .exercise-title {
+            font-weight: 600;
+            color: #58a6ff;
+        }
+
+        .exercise-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending { background: #30363d; color: #8b949e; }
+        .status-correct { background: #238636; color: white; }
+        .status-wrong { background: #da3633; color: white; }
+
+        .exercise-body { padding: 1.5rem; }
+
+        .instruction {
+            background: #0d1117;
+            border-left: 3px solid #58a6ff;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .code-editor {
+            width: 100%;
+            min-height: 200px;
+            background: #0d1117;
+            border: 2px solid #30363d;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            color: #c9d1d9;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .code-editor:focus {
+            outline: none;
+            border-color: #58a6ff;
+        }
+
+        .code-editor.correct { border-color: #238636; }
+        .code-editor.wrong { border-color: #da3633; }
+
+        .btn-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-check { background: #238636; color: white; }
+        .btn-check:hover { background: #2ea043; }
+        .btn-show { background: #30363d; color: #c9d1d9; }
+        .btn-show:hover { background: #3c444d; }
+        .btn-copy { background: #1f6feb; color: white; }
+        .btn-copy:hover { background: #388bfd; }
+
+        .solution {
+            background: #0d1117;
+            border: 2px solid #238636;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .solution.show { display: block; }
+
+        .solution-header {
+            color: #238636;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .solution pre {
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            color: #7ee787;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #21262d;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #238636, #58a6ff);
+            transition: width 0.3s;
+        }
+
+        .score {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: #21262d;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .score span { color: #238636; }
+
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .code-editor { font-size: 12px; min-height: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress">
+        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+    </div>
+
+    <div class="score">
+        Score: <span id="score">0</span>/8
+    </div>
+
+    <div class="container">
+        <h1>✍️ Écris TOUT le Code</h1>
+        <p class="subtitle">Tape le code complet de chaque méthode pour l'apprendre par cœur</p>
+
+        <!-- ==================== 1. CONNEXION ==================== -->
+        <div class="exercise" data-id="1">
+            <div class="exercise-header">
+                <span class="exercise-title">1. 🔌 Déclaration de la connexion SQL</span>
+                <span class="exercise-status status-pending">En attente</span>
+            </div>
+            <div class="exercise-body">
+                <div class="instruction">
+                    <strong>Écris la ligne pour déclarer la connexion SQL Server</strong><br>
+                    Variables : <code>con</code>, Base: <code>NewDB</code>, Serveur: <code>DESKTOP-QL7I3EC</code>
+                </div>
+                <textarea class="code-editor" placeholder="Écris le code ici..."></textarea>
+                <div class="btn-row">
+                    <button class="btn btn-check" onclick="checkCode(1)">✓ Vérifier</button>
+                    <button class="btn btn-show" onclick="showSolution(1)">👁 Solution</button>
+                </div>
+                <div class="solution">
+                    <div class="solution-header">✅ Solution :</div>
+                    <pre>SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-QL7I3EC;Initial Catalog=NewDB;Integrated Security=True");</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 2. CLEAR DATA ==================== -->
+        <div class="exercise" data-id="2">
+            <div class="exercise-header">
+                <span class="exercise-title">2. 🧹 Méthode clearData()</span>
+                <span class="exercise-status status-pending">En attente</span>
+            </div>
+            <div class="exercise-body">
+                <div class="instruction">
+                    <strong>Écris la méthode complète clearData()</strong><br>
+                    Vide les TextBox : <code>name_txt, age_txt, gender_txt, city_txt, search_txt</code>
+                </div>
+                <textarea class="code-editor" placeholder="public void clearData()&#10;{&#10;    ...&#10;}"></textarea>
+                <div class="btn-row">
+                    <button class="btn btn-check" onclick="checkCode(2)">✓ Vérifier</button>
+                    <button class="btn btn-show" onclick="showSolution(2)">👁 Solution</button>
+                </div>
+                <div class="solution">
+                    <div class="solution-header">✅ Solution :</div>
+                    <pre>public void clearData()
+{
+    name_txt.Clear();
+    age_txt.Clear();
+    gender_txt.Clear();
+    city_txt.Clear();
+    search_txt.Clear();
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 3. LOAD GRID ==================== -->
+        <div class="exercise" data-id="3">
+            <div class="exercise-header">
+                <span class="exercise-title">3. 📖 Méthode LoadGrid() - SELECT</span>
+                <span class="exercise-status status-pending">En attente</span>
+            </div>
+            <div class="exercise-body">
+                <div class="instruction">
+                    <strong>Écris la méthode complète LoadGrid()</strong><br>
+                    Table : <code>FirstTable</code>, DataGrid : <code>datagrid</code>
+                </div>
+                <textarea class="code-editor" style="min-height: 280px;" placeholder="public void LoadGrid()&#10;{&#10;    ...&#10;}"></textarea>
+                <div class="btn-row">
+                    <button class="btn btn-check" onclick="checkCode(3)">✓ Vérifier</button>
+                    <button class="btn btn-show" onclick="showSolution(3)">👁 Solution</button>
+                </div>
+                <div class="solution">
+                    <div class="solution-header">✅ Solution :</div>
+                    <pre>public void LoadGrid()
+{
+    SqlCommand cmd = new SqlCommand("select * from FirstTable", con);
+    DataTable dt = new DataTable();
+    con.Open();
+    SqlDataReader sdr = cmd.ExecuteReader();
+    dt.Load(sdr);
+    con.Close();
+    datagrid.ItemsSource = dt.DefaultView;
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 4. IS VALID ==================== -->
+        <div class="exercise" data-id="4">
+            <div class="exercise-header">
+                <span class="exercise-title">4. ✅ Méthode isValid() - Validation</span>
+                <span class="exercise-status status-pending">En attente</span>
+            </div>
+            <div class="exercise-body">
+                <div class="instruction">
+                    <strong>Écris la méthode isValid()</strong><br>
+                    Vérifie que <code>name_txt, age_txt, gender_txt, city_txt</code> ne sont pas vides
+                </div>
+                <textarea class="code-editor" style="min-height: 400px;" placeholder="public bool isValid()&#10;{&#10;    ...&#10;}"></textarea>
+                <div class="btn-row">
+                    <button class="btn btn-check" onclick="checkCode(4)">✓ Vérifier</button>
+                    <button class="btn btn-show" onclick="showSolution(4)">👁 Solution</button>
+                </div>
+                <div class="solution">
+                    <div class="solution-header">✅ Solution :</div>
+                    <pre>public bool isValid()
+{
+    if(name_txt.Text == string.Empty)
+    {
+        MessageBox.Show("Name is required", "Failed", MessageBoxButton.OK, MessageBoxImage.Error);
+        return false;
+    }
+    if (age_txt.Text == string.Empty)
+    {
+        MessageBox.Show("Age is required", "Failed", MessageBoxButton.OK, MessageBoxImage.Error);
+        return false;
+    }
+    if (gender_txt.Text == string.Empty)
+    {
+        MessageBox.Show("Gender is required", "Failed", MessageBoxButton.OK, MessageBoxImage.Error);
+        return false;
+    }
+    if (city_txt.Text == string.Empty)
+    {
+        MessageBox.Show("City is required", "Failed", MessageBoxButton.OK, MessageBoxImage.Error);
+        return false;
+    }
+    return true;
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 5. INSERT ==================== -->
+        <div class="exercise" data-id="5">
+            <div class="exercise-header">
+                <span class="exercise-title">5. ➕ Méthode InsertBtn_Click() - INSERT</span>
+                <span class="exercise-status status-pending">En attente</span>
+            </div>
+            <div class="exercise-body">
+                <div class="instruction">
+                    <strong>Écris la méthode InsertBtn_Click()</strong><br>
+                    Avec validation, paramètres @Name, @Age, @Gender, @City, try-catch
+                </div>
+                <textarea class="code-editor" style="min-height: 500px;" placeholder="private void InsertBtn_Click(object sender, RoutedEventArgs e)&#10;{&#10;    ...&#10;}"></textarea>
+                <div class="btn-row">
+                    <button class="btn btn-check" onclick="checkCode(5)">✓ Vérifier</button>
+                    <button class="btn btn-show" onclick="showSolution(5)">👁 Solution</button>
+                </div>
+                <div class="solution">
+                    <div class="solution-header">✅ Solution :</div>
+                    <pre>private void InsertBtn_Click(object sender, RoutedEventArgs e)
+{
+    try
+    {
+        if (isValid())
+        {
+            SqlCommand cmd = new SqlCommand("INSERT INTO FirstTable VALUES (@Name, @Age, @Gender, @City)", con);
+            cmd.CommandType = CommandType.Text;
+            cmd.Parameters.AddWithValue("@Name", name_txt.Text);
+            cmd.Parameters.AddWithValue("@Age", age_txt.Text);
+            cmd.Parameters.AddWithValue("@Gender", gender_txt.Text);
+            cmd.Parameters.AddWithValue("@City", city_txt.Text);
+            con.Open();
+            cmd.ExecuteNonQuery();
+            con.Close();
+            LoadGrid();
+            MessageBox.Show("Successfully registered", "Saved", MessageBoxButton.OK, MessageBoxImage.Information);
+            clearData();
+        }
+    }
+    catch (SqlException ex)
+    {
+        MessageBox.Show(ex.Message);
+    }
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 6. DELETE ==================== -->
+        <div class="exercise" data-id="6">
+            <div class="exercise-header">
+                <span class="exercise-title">6. 🗑️ Méthode DeleteBtn_Click() - DELETE</span>
+                <span class="exercise-status status-pending">En attente</span>
+            </div>
+            <div class="exercise-body">
+                <div class="instruction">
+                    <strong>Écris la méthode DeleteBtn_Click()</strong><br>
+                    Supprime par ID (search_txt), avec try-catch-finally
+                </div>
+                <textarea class="code-editor" style="min-height: 420px;" placeholder="private void DeleteBtn_Click(object sender, RoutedEventArgs e)&#10;{&#10;    ...&#10;}"></textarea>
+                <div class="btn-row">
+                    <button class="btn btn-check" onclick="checkCode(6)">✓ Vérifier</button>
+                    <button class="btn btn-show" onclick="showSolution(6)">👁 Solution</button>
+                </div>
+                <div class="solution">
+                    <div class="solution-header">✅ Solution :</div>
+                    <pre>private void DeleteBtn_Click(object sender, RoutedEventArgs e)
+{
+    con.Open();
+    SqlCommand cmd = new SqlCommand("Delete from FirstTable where ID = " + search_txt.Text + " ", con);
+    try
+    {
+        cmd.ExecuteNonQuery();
+        MessageBox.Show("Record has been deleted", "Deleted", MessageBoxButton.OK, MessageBoxImage.Information);
+        con.Close();
+        clearData();
+        LoadGrid();
+    }
+    catch (SqlException ex)
+    {
+        MessageBox.Show("Not deleted" + ex.Message);
+    }
+    finally
+    {
+        con.Close();
+    }
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 7. UPDATE ==================== -->
+        <div class="exercise" data-id="7">
+            <div class="exercise-header">
+                <span class="exercise-title">7. ✏️ Méthode UpdateBtn_Click() - UPDATE</span>
+                <span class="exercise-status status-pending">En attente</span>
+            </div>
+            <div class="exercise-body">
+                <div class="instruction">
+                    <strong>Écris la méthode UpdateBtn_Click()</strong><br>
+                    Modifie Name, Age, Gender, City où ID = search_txt
+                </div>
+                <textarea class="code-editor" style="min-height: 450px;" placeholder="private void UpdateBtn_Click(object sender, RoutedEventArgs e)&#10;{&#10;    ...&#10;}"></textarea>
+                <div class="btn-row">
+                    <button class="btn btn-check" onclick="checkCode(7)">✓ Vérifier</button>
+                    <button class="btn btn-show" onclick="showSolution(7)">👁 Solution</button>
+                </div>
+                <div class="solution">
+                    <div class="solution-header">✅ Solution :</div>
+                    <pre>private void UpdateBtn_Click(object sender, RoutedEventArgs e)
+{
+    con.Open();
+    SqlCommand cmd = new SqlCommand("update FirstTable set Name = '"+name_txt.Text+"', Age = '"+age_txt.Text+"', Gender = '"+gender_txt.Text+"', City = '"+city_txt.Text+"' where ID = '"+search_txt.Text+"' ", con);
+    try
+    {
+        cmd.ExecuteNonQuery();
+        MessageBox.Show("Record has been successfully updated", "Update", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+    catch (SqlException ex)
+    {
+        MessageBox.Show(ex.Message);
+    }
+    finally
+    {
+        con.Close();
+        clearData();
+        LoadGrid();
+    }
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 8. MAIN WINDOW ==================== -->
+        <div class="exercise" data-id="8">
+            <div class="exercise-header">
+                <span class="exercise-title">8. 🏠 Constructeur MainWindow()</span>
+                <span class="exercise-status status-pending">En attente</span>
+            </div>
+            <div class="exercise-body">
+                <div class="instruction">
+                    <strong>Écris le constructeur MainWindow()</strong><br>
+                    Initialise les composants et charge les données
+                </div>
+                <textarea class="code-editor" placeholder="public MainWindow()&#10;{&#10;    ...&#10;}"></textarea>
+                <div class="btn-row">
+                    <button class="btn btn-check" onclick="checkCode(8)">✓ Vérifier</button>
+                    <button class="btn btn-show" onclick="showSolution(8)">👁 Solution</button>
+                </div>
+                <div class="solution">
+                    <div class="solution-header">✅ Solution :</div>
+                    <pre>public MainWindow()
+{
+    InitializeComponent();
+    LoadGrid();
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; padding: 2rem; margin-top: 2rem; background: #161b22; border-radius: 10px;">
+            <h2 style="color: #238636;">🎯 Objectif : Tout écrire sans regarder !</h2>
+            <p style="color: #8b949e; margin-top: 0.5rem;">Recommence jusqu'à pouvoir écrire tout le code de mémoire</p>
+            <button class="btn btn-show" style="margin-top: 1rem;" onclick="resetAll()">🔄 Tout recommencer</button>
+        </div>
+    </div>
+
+    <script>
+        const solutions = {
+            1: `SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-QL7I3EC;Initial Catalog=NewDB;Integrated Security=True");`,
+            2: `public void clearData()
+{
+    name_txt.Clear();
+    age_txt.Clear();
+    gender_txt.Clear();
+    city_txt.Clear();
+    search_txt.Clear();
+}`,
+            3: `public void LoadGrid()
+{
+    SqlCommand cmd = new SqlCommand("select * from FirstTable", con);
+    DataTable dt = new DataTable();
+    con.Open();
+    SqlDataReader sdr = cmd.ExecuteReader();
+    dt.Load(sdr);
+    con.Close();
+    datagrid.ItemsSource = dt.DefaultView;
+}`,
+            4: `public bool isValid()
+{
+    if(name_txt.Text == string.Empty)
+    {
+        MessageBox.Show("Name is required", "Failed", MessageBoxButton.OK, MessageBoxImage.Error);
+        return false;
+    }
+    if (age_txt.Text == string.Empty)
+    {
+        MessageBox.Show("Age is required", "Failed", MessageBoxButton.OK, MessageBoxImage.Error);
+        return false;
+    }
+    if (gender_txt.Text == string.Empty)
+    {
+        MessageBox.Show("Gender is required", "Failed", MessageBoxButton.OK, MessageBoxImage.Error);
+        return false;
+    }
+    if (city_txt.Text == string.Empty)
+    {
+        MessageBox.Show("City is required", "Failed", MessageBoxButton.OK, MessageBoxImage.Error);
+        return false;
+    }
+    return true;
+}`,
+            5: `private void InsertBtn_Click(object sender, RoutedEventArgs e)
+{
+    try
+    {
+        if (isValid())
+        {
+            SqlCommand cmd = new SqlCommand("INSERT INTO FirstTable VALUES (@Name, @Age, @Gender, @City)", con);
+            cmd.CommandType = CommandType.Text;
+            cmd.Parameters.AddWithValue("@Name", name_txt.Text);
+            cmd.Parameters.AddWithValue("@Age", age_txt.Text);
+            cmd.Parameters.AddWithValue("@Gender", gender_txt.Text);
+            cmd.Parameters.AddWithValue("@City", city_txt.Text);
+            con.Open();
+            cmd.ExecuteNonQuery();
+            con.Close();
+            LoadGrid();
+            MessageBox.Show("Successfully registered", "Saved", MessageBoxButton.OK, MessageBoxImage.Information);
+            clearData();
+        }
+    }
+    catch (SqlException ex)
+    {
+        MessageBox.Show(ex.Message);
+    }
+}`,
+            6: `private void DeleteBtn_Click(object sender, RoutedEventArgs e)
+{
+    con.Open();
+    SqlCommand cmd = new SqlCommand("Delete from FirstTable where ID = " + search_txt.Text + " ", con);
+    try
+    {
+        cmd.ExecuteNonQuery();
+        MessageBox.Show("Record has been deleted", "Deleted", MessageBoxButton.OK, MessageBoxImage.Information);
+        con.Close();
+        clearData();
+        LoadGrid();
+    }
+    catch (SqlException ex)
+    {
+        MessageBox.Show("Not deleted" + ex.Message);
+    }
+    finally
+    {
+        con.Close();
+    }
+}`,
+            7: `private void UpdateBtn_Click(object sender, RoutedEventArgs e)
+{
+    con.Open();
+    SqlCommand cmd = new SqlCommand("update FirstTable set Name = '"+name_txt.Text+"', Age = '"+age_txt.Text+"', Gender = '"+gender_txt.Text+"', City = '"+city_txt.Text+"' where ID = '"+search_txt.Text+"' ", con);
+    try
+    {
+        cmd.ExecuteNonQuery();
+        MessageBox.Show("Record has been successfully updated", "Update", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+    catch (SqlException ex)
+    {
+        MessageBox.Show(ex.Message);
+    }
+    finally
+    {
+        con.Close();
+        clearData();
+        LoadGrid();
+    }
+}`,
+            8: `public MainWindow()
+{
+    InitializeComponent();
+    LoadGrid();
+}`
+        };
+
+        let completed = new Set();
+
+        function normalize(str) {
+            return str.replace(/\s+/g, ' ').replace(/\s*\{\s*/g, '{').replace(/\s*\}\s*/g, '}')
+                     .replace(/\s*\(\s*/g, '(').replace(/\s*\)\s*/g, ')').replace(/\s*;\s*/g, ';')
+                     .replace(/\s*,\s*/g, ',').toLowerCase().trim();
+        }
+
+        function checkCode(id) {
+            const exercise = document.querySelector(`[data-id="${id}"]`);
+            const textarea = exercise.querySelector('.code-editor');
+            const status = exercise.querySelector('.exercise-status');
+            const userCode = textarea.value;
+            const solution = solutions[id];
+
+            // Simple comparison (normalized)
+            const userNorm = normalize(userCode);
+            const solNorm = normalize(solution);
+
+            // Check if key parts are present
+            const keyParts = getKeyParts(id);
+            let allPresent = keyParts.every(part => userNorm.includes(normalize(part)));
+
+            if (allPresent && userCode.trim().length > 20) {
+                textarea.classList.remove('wrong');
+                textarea.classList.add('correct');
+                status.className = 'exercise-status status-correct';
+                status.textContent = '✅ Correct!';
+                completed.add(id);
+            } else {
+                textarea.classList.remove('correct');
+                textarea.classList.add('wrong');
+                status.className = 'exercise-status status-wrong';
+                status.textContent = '❌ Vérifie le code';
+            }
+            updateScore();
+        }
+
+        function getKeyParts(id) {
+            const parts = {
+                1: ['SqlConnection', 'new SqlConnection', 'Data Source', 'Initial Catalog', 'NewDB'],
+                2: ['clearData', 'name_txt.Clear()', 'age_txt.Clear()', 'city_txt.Clear()'],
+                3: ['LoadGrid', 'SqlCommand', 'select * from FirstTable', 'ExecuteReader', 'dt.Load', 'con.Open()', 'con.Close()', 'ItemsSource'],
+                4: ['isValid', 'string.Empty', 'MessageBox.Show', 'return false', 'return true'],
+                5: ['InsertBtn_Click', 'isValid()', 'INSERT INTO', '@Name', 'AddWithValue', 'ExecuteNonQuery', 'try', 'catch'],
+                6: ['DeleteBtn_Click', 'Delete from', 'where ID', 'ExecuteNonQuery', 'try', 'catch', 'finally'],
+                7: ['UpdateBtn_Click', 'update FirstTable set', 'where ID', 'ExecuteNonQuery', 'try', 'catch', 'finally'],
+                8: ['MainWindow', 'InitializeComponent', 'LoadGrid']
+            };
+            return parts[id] || [];
+        }
+
+        function showSolution(id) {
+            const exercise = document.querySelector(`[data-id="${id}"]`);
+            const solution = exercise.querySelector('.solution');
+            solution.classList.add('show');
+        }
+
+        function updateScore() {
+            document.getElementById('score').textContent = completed.size;
+            document.getElementById('progressBar').style.width = (completed.size / 8 * 100) + '%';
+        }
+
+        function resetAll() {
+            completed.clear();
+            document.querySelectorAll('.code-editor').forEach(t => {
+                t.value = '';
+                t.classList.remove('correct', 'wrong');
+            });
+            document.querySelectorAll('.exercise-status').forEach(s => {
+                s.className = 'exercise-status status-pending';
+                s.textContent = 'En attente';
+            });
+            document.querySelectorAll('.solution').forEach(s => s.classList.remove('show'));
+            updateScore();
+        }
+    </script>
+</body>
+</html>
+
